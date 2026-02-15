@@ -5,7 +5,7 @@ import { useTranslations } from "../i18n/utils";
 import logo from "../assets/logos/logo-blanco-03.png";
 import FooterTopSeparator from "./svg/footer-top-separator.astro";
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const links = [

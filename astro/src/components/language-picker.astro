@@ -2,20 +2,21 @@
 import { Icon } from "astro-icon/components";
 import { languages } from "../i18n/ui";
 
-const route = Astro.params.locale as "en" | "es"; // keep as you had
-const currentLabel = languages[route] ?? "Language";
+const currentLocale = (Astro.params.locale || "es") as "en" | "es";
+const currentLabel = languages[currentLocale];
 
 const pathname = Astro.url.pathname;
 
-function replaceLocale(path: string, targetLang: string) {
-  const localeRegex = /^\/(en|es)(\/|$)/;
-  if (localeRegex.test(path)) {
-    return path.replace(localeRegex, `/${targetLang}$2`);
+function getSwitchUrl(path: string, targetLang: string) {
+  let cleanPath = path.replace(/^\/(en|es)(\/|$)/, "$2");
+
+  if (cleanPath === "") cleanPath = "/";
+
+  if (targetLang === "en") {
+    return `/en${cleanPath === "/" ? "" : cleanPath}`;
+  } else {
+    return cleanPath;
   }
-  if (path === "/") {
-    return `/${targetLang}`;
-  }
-  return `/${targetLang}${path.startsWith("/") ? path : "/" + path}`;
 }
 ---
 
@@ -71,7 +72,7 @@ function replaceLocale(path: string, targetLang: string) {
     <ul class="flex flex-col">
       {
         Object.entries(languages).map(([lang, label]) => {
-          const href = replaceLocale(pathname, lang);
+          const href = getSwitchUrl(pathname, lang);
           return (
             <li>
               <a
@@ -85,10 +86,10 @@ function replaceLocale(path: string, targetLang: string) {
                 flex items-center gap-2
                 
               "
-                aria-current={lang === route ? "true" : undefined}
+                aria-current={lang === currentLocale ? "true" : undefined}
               >
                 <span
-                  class={`inline-flex items-center justify-center w-3 h-3 rounded-full ${lang === route ? "bg-white" : "bg-transparent ring ring-slate-200"}`}
+                  class={`inline-flex items-center justify-center w-3 h-3 rounded-full ${lang === currentLocale ? "bg-white" : "bg-transparent ring ring-slate-200"}`}
                   aria-hidden="true"
                 />
                 <span class="truncate">{label}</span>

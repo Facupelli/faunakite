@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 import desktopHeroImage from "../../assets/hero/hero-desktop.webp";
 import mobileHeroImage from "../../assets/hero/hero-mobile.webp";
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 

@@ -10,7 +10,7 @@ interface Props {
 
 const { bookingId } = Astro.props;
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 

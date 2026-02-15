@@ -34,7 +34,7 @@ const [visibleDescription, ...expandableDescriptions] = descriptions;
 const hasExpandableContent = expandableDescriptions.length > 0;
 const uniqueId = Math.random().toString(36).substr(2, 9);
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 

@@ -6,7 +6,7 @@ import LanguagePicker from "./language-picker.astro";
 import { Icon } from "astro-icon/components";
 import { storeUrl } from "../modules/store/constants";
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const links = [
@@ -131,8 +131,8 @@ const links = [
       }
 
       function openMenu() {
-        mobileMenu.classList.remove("invisible", "opacity-0");
-        mobileMenu.classList.add("visible", "opacity-100");
+        mobileMenu?.classList.remove("invisible", "opacity-0");
+        mobileMenu?.classList.add("visible", "opacity-100");
 
         setTimeout(() => {
           mobileMenuLinks?.classList.remove("opacity-0", "scale-95");
@@ -148,8 +148,8 @@ const links = [
         mobileMenuLinks?.classList.add("opacity-0", "scale-95");
 
         setTimeout(() => {
-          mobileMenu.classList.remove("visible", "opacity-100");
-          mobileMenu.classList.add("invisible", "opacity-0");
+          mobileMenu?.classList.remove("visible", "opacity-100");
+          mobileMenu?.classList.add("invisible", "opacity-0");
         }, 300);
 
         newMenuButton.setAttribute("aria-expanded", "false");

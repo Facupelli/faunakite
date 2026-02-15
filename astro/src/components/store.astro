@@ -7,7 +7,7 @@ import TiendaNubeCarousel from "./store/tienda-nube-carousel";
 
 const products: TiendaNubeProduct[] | null = await getProducts();
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 

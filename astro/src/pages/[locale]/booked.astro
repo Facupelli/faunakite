@@ -16,7 +16,7 @@ import logo from "../../assets/logos/logo-blanco-03.png";
 import { BookingForm } from "../../components/booking/booking-form";
 
 const siteUrl = Astro.url.origin; // "http://localhost:4321"
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 

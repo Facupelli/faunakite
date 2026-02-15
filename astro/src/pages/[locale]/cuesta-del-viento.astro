@@ -116,7 +116,7 @@ const optimizedVertical = await Promise.all(
   }),
 );
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const cuestaData = [

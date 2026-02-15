@@ -8,7 +8,7 @@ import { useTranslations } from "../i18n/utils";
 import ServicesBackground from "./svg/services-background.astro";
 import { Icon } from "astro-icon/components";
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const services = [

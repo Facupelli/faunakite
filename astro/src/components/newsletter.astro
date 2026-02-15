@@ -4,7 +4,7 @@ import { useTranslations } from "../i18n/utils";
 
 const isProd = import.meta.env.PROD;
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const TURNSTILE_NEWSLETTER_SITE_KEY = "0x4AAAAAACEmwzYSGa4EHMA4";

@@ -3,7 +3,7 @@ import type { News } from "../modules/news/utils";
 import { urlFor } from "../modules/news/image.utils";
 import { formatDate } from "../modules/news/date.utils";
 
-const lang = Astro.params.locale as "en" | "es";
+const lang = (Astro.params.locale || "es") as "en" | "es";
 
 interface Props {
   post: News;
