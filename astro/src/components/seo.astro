@@ -5,25 +5,46 @@ export interface Props {
 
 const { siteUrl = "https://faunakite.com" } = Astro.props;
 
-// Get current pathname and extract locale
+// Normalize URL (remove trailing slash for consistency)
+const site = siteUrl.replace(/\/$/, "");
+
 const pathname = Astro.url.pathname;
+
+// Matches /en or /es. If no match, it is the root "/", which we treat as "es".
 const localeMatch = pathname.match(/^\/(en|es)(?:\/|$)/);
 const currentLocale = localeMatch ? localeMatch[1] : "es";
 
-// Remove leading slash for canonical path
-const canonicalPath = pathname.replace(/^\//, "");
+// Remove the locale prefix to get the "base" path (e.g., /es/services -> /services)
+let cleanPath = pathname.replace(/^\/(en|es)/, "");
+// If cleanPath is empty, it means we are at the root of a locale
+if (cleanPath === "") cleanPath = "/";
 
-// Build canonical URL
-const canonicalUrl = `${siteUrl}/${canonicalPath}`.replace(/\/$/, ""); // Remove trailing slash
+// 3. Check if we are on the Homepage
+const isHomePage = cleanPath === "/";
 
-// Build alternate URLs for hreflang
-const otherLocale = currentLocale === "es" ? "en" : "es";
-const alternatePath = pathname.replace(/^\/(en|es)/, `/${otherLocale}`);
-const alternateUrl = `${siteUrl}${alternatePath}`.replace(/\/$/, "");
-const currentUrl = `${siteUrl}${pathname}`.replace(/\/$/, "");
+// 4. Generate URLs
+let canonicalUrl = "";
+let hreflangEs = "";
+let hreflangEn = "";
+
+if (isHomePage) {
+  // HOMEPAGE LOGIC
+  // If current page is Spanish (either "/" or "/es"), canonical is Root "/"
+  // If current page is English ("/en"), canonical is "/en"
+  canonicalUrl = currentLocale === "es" ? site : `${site}/en`;
+
+  hreflangEs = site;
+  hreflangEn = `${site}/en`;
+} else {
+  // SUBPAGE LOGIC
+
+  canonicalUrl = `${site}${pathname}`;
+  hreflangEs = `${site}/es${cleanPath}`;
+  hreflangEn = `${site}/en${cleanPath}`;
+}
 ---
 
 <link rel="canonical" href={canonicalUrl} />
-<link rel="alternate" hreflang={currentLocale} href={currentUrl} />
-<link rel="alternate" hreflang={otherLocale} href={alternateUrl} />
-<link rel="alternate" hreflang="x-default" href={currentUrl} />
+<link rel="alternate" hreflang="es" href={hreflangEs} />
+<link rel="alternate" hreflang="en" href={hreflangEn} />
+<link rel="alternate" hreflang="x-default" href={hreflangEs} />

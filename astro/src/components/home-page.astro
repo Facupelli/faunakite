@@ -1,0 +1,38 @@
+---
+import Nav from "../components/nav.astro";
+import Services from "../components/services.astro";
+import Layout from "../layouts/Layout.astro";
+import News from "../components/news.astro";
+import Footer from "../components/footer.astro";
+import AboutUs from "../components/about-us.astro";
+import Store from "../components/store.astro";
+import Newsletter from "../components/newsletter.astro";
+import TheSpot from "../components/the-spot.astro";
+import Testimonials from "../components/testimonials.astro";
+import HeroImage from "../components/heros/hero-image.astro";
+import { useTranslations } from "../i18n/utils";
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<Layout title={t("layout.home.title")} locale={locale}>
+  <slot name="head" slot="head" />
+
+  <header>
+    <Nav />
+  </header>
+
+  <main>
+    <HeroImage />
+    <Services />
+    <AboutUs />
+    <TheSpot />
+    <News />
+    <Testimonials />
+    <Newsletter />
+    <Store />
+  </main>
+
+  <Footer showPattern={false} />
+</Layout>

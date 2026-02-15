@@ -1,3 +1,48 @@
 ---
-return Astro.redirect("/es", 301);
+import HomePage from "../components/home-page.astro";
+import Seo from "../components/seo.astro";
+import { useTranslations } from "../i18n/utils";
+
+const locale = "es";
+const t = useTranslations(locale);
 ---
+
+<HomePage locale={locale}>
+  <Fragment slot="head">
+    <Seo />
+    <meta name="description" content={t("meta.description")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAUNA Kite" />
+    <meta property="og:title" content={t("og.title")} />
+    <meta property="og:description" content={t("og.description")} />
+    <meta property="og:url" content="https://faunakite.com/" />
+    <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t("twitter.title")} />
+    <meta name="twitter:description" content={t("twitter.description")} />
+    <meta
+      name="twitter:image"
+      content="https://faunakite.com/og/og-image.jpg"
+    />
+    <!-- SCHEMA MARKUP -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SportsActivityLocation",
+        "name": "FAUNA Kite",
+        "description": "Escuela y comunidad de kitesurf y wingfoil en Cuesta del Viento, San Juan.",
+        "url": "https://faunakite.com",
+        "logo": "https://faunakite.com/logo/logo-blanco-horizontal.png",
+        "image": "https://faunakite.com/og/og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "San Juan",
+          "addressCountry": "AR"
+        },
+        "sport": ["Kitesurfing", "Wing Foiling"],
+        "sameAs": ["https://www.instagram.com/fauna.kite"]
+      }
+    </script>
+  </Fragment>
+</HomePage>

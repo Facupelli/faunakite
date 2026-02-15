@@ -1,51 +1,36 @@
 ---
-import Nav from "../../components/nav.astro";
-import Services from "../../components/services.astro";
-import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/seo.astro";
-import News from "../../components/news.astro";
-import Footer from "../../components/footer.astro";
-import AboutUs from "../../components/about-us.astro";
-import Store from "../../components/store.astro";
-import Newsletter from "../../components/newsletter.astro";
-import TheSpot from "../../components/the-spot.astro";
-import Testimonials from "../../components/testimonials.astro";
-import HeroImage from "../../components/heros/hero-image.astro";
+import HomePage from "../../components/home-page.astro";
+import { useTranslations } from "../../i18n/utils";
 
 export async function getStaticPaths() {
   return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
 }
+
+const locale = Astro.params.locale as "en" | "es";
+const t = useTranslations(locale);
+
+const siteUrl = "https://faunakite.com";
+const currentUrl = locale === "es" ? siteUrl : `${siteUrl}/${locale}`;
 ---
 
-<Layout title="Fauna Kite Escuela de Kitesurf" locale={Astro.params.locale}>
+<HomePage locale={locale}>
   <Fragment slot="head">
     <Seo />
-    <meta
-      name="description"
-      content="Fauna Kite es más que una escuela de kitesurf en Cuesta del Viento: una comunidad unida por el viento, el deporte y la naturaleza. Aprendé kite, conectá con personas reales y viví el kite como una forma de vida."
-    />
+    <meta name="description" content={t("meta.description")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
-    <meta property="og:title" content="FAUNA Kite – Comunidad de Vientos" />
-    <meta
-      property="og:description"
-      content="Más que una escuela de kitesurf en Cuesta del Viento. Aprendé, conectá y viví el kite como una forma de vida."
-    />
-    <meta property="og:url" content="https://faunakite.com/" />
-    <meta
-      property="og:image"
-      content="https://faunakite.com/og/fauna-home.jpg"
-    />
+    <meta property="og:title" content={t("og.title")} />
+    <meta property="og:description" content={t("og.description")} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
     <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FAUNA Kite – Comunidad de vientos" />
-    <meta
-      name="twitter:description"
-      content="Escuela y comunidad de kitesurf en Cuesta del Viento. Naturaleza, aprendizaje y buena energía."
-    />
+    <meta name="twitter:title" content={t("twitter.title")} />
+    <meta name="twitter:description" content={t("twitter.description")} />
     <meta
       name="twitter:image"
-      content="https://faunakite.com/og/fauna-home.jpg"
+      content="https://faunakite.com/og/og-image.jpg"
     />
     <!-- SCHEMA MARKUP -->
     <script type="application/ld+json">
@@ -56,7 +41,7 @@ export async function getStaticPaths() {
         "description": "Escuela y comunidad de kitesurf y wingfoil en Cuesta del Viento, San Juan.",
         "url": "https://faunakite.com",
         "logo": "https://faunakite.com/logo/logo-blanco-horizontal.png",
-        "image": "https://faunakite.com/og/fauna-home.jpg",
+        "image": "https://faunakite.com/og/og-image.jpg",
         "address": {
           "@type": "PostalAddress",
           "addressRegion": "San Juan",
@@ -67,21 +52,4 @@ export async function getStaticPaths() {
       }
     </script>
   </Fragment>
-
-  <header>
-    <Nav />
-  </header>
-
-  <main>
-    <HeroImage />
-    <Services />
-    <AboutUs />
-    <TheSpot />
-    <News />
-    <Testimonials />
-    <Newsletter />
-    <Store />
-  </main>
-
-  <Footer showPattern={false} />
-</Layout>
+</HomePage>
