@@ -17,6 +17,16 @@ export const ui = {
   "nav.news": { en: "News", es: "Noticias" },
   "nav.store": { en: "Store", es: "Tienda" },
 
+  // BOOKED PAGE - HEADER
+  "booked.og.title": {
+    es: "FAUNA Kite - Comunidad de Vientos",
+    en: "FAUNA Kite - Wind Community",
+  },
+  "booked.og.description": {
+    es: "Reservá tu experiencia Fauna.",
+    en: "Book your Fauna experience.",
+  },
+
   // HOME PAGE - HEADER
   "layout.home.title": {
     es: "Fauna Kite Escuela de Kitesurf",

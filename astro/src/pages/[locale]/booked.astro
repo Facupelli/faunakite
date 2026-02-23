@@ -1,27 +1,28 @@
 ---
 export const prerender = false;
 
-import { actions, isInputError } from "astro:actions";
 import Layout from "../../layouts/Layout.astro";
-import {
-  CourseType,
-  DetailedSkillLevel,
-  Gender,
-  ReferralSource,
-  SkillLevel,
-} from "../../modules/booking/booking.entity";
-import { useTranslations, useEnumTranslations } from "../../i18n/utils";
+import { useTranslations } from "../../i18n/utils";
 import { Image } from "astro:assets";
 import logo from "../../assets/logos/logo-blanco-03.png";
 import { BookingForm } from "../../components/booking/booking-form";
 
-const siteUrl = Astro.url.origin; // "http://localhost:4321"
+const siteUrl = Astro.url.origin;
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
+
+const currentUrl = lang === "es" ? siteUrl : `${siteUrl}/${lang}`;
 ---
 
 <Layout>
   <Fragment slot="head">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAUNA Kite" />
+    <meta property="og:title" content={t("booked.og.title")} />
+    <meta property="og:description" content={t("booked.og.description")} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
+
     <link rel="preconnect" href="https://challenges.cloudflare.com" />
   </Fragment>
 
