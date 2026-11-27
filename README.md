@@ -84,8 +84,9 @@ PUBLIC_SANITY_DATASET="production"
 SANITY_API_TOKEN="your-sanity-token"
 
 # Sender.net
-SENDER_API_KEY="your-sender-api-key"
-SENDER_LIST_ID="your-list-id"
+SENDER_NET_ACCESS_TOKEN="your-sender-api-token"
+SENDER_HOMEPAGE_GROUP_ID="your-web-newsletter-group-id"
+SENDER_STUDENTS_GROUP_ID="your-student-newsletter-group-id"
 
 # Google Cloud
 GOOGLE_CLIENT_EMAIL="service-account@project.iam.gserviceaccount.com"
@@ -96,6 +97,8 @@ GOOGLE_CALENDAR_ID="your-calendar-id"
 # Base URL para QR codes
 PUBLIC_SITE_URL="https://yourdomain.com"
 ```
+
+Configura las tres variables de Sender.net también en el entorno del Worker de Cloudflare para producción.
 
 ## 🎨 Esquemas de Sanity
 

@@ -54,6 +54,16 @@ export default defineConfig({
         context: "server",
         access: "secret",
       }),
+      SENDER_HOMEPAGE_GROUP_ID: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      SENDER_STUDENTS_GROUP_ID: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
       GOOGLE_APP_PASSWORD: envField.string({
         context: "server",
         access: "secret",

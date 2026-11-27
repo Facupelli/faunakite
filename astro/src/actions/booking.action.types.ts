@@ -20,6 +20,9 @@ export type BookingContext = {
     calendar_event?: StepResult;
     qr_generation?: StepResult;
     email_delivery?: StepResult;
+    newsletter_subscription?: {
+      outcome: "subscribed" | "suppressed" | "failed";
+    };
   };
   degraded_services: string[];
   error_type?: string;

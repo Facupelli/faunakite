@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 import { ActionError, defineAction } from "astro:actions";
-import { createSubscriber } from "../modules/newsletter/sender-net/utils";
+import { subscribeToNewsletter } from "../modules/newsletter/sender-net/subscribe";
 
 const TURNSTILE_NEWSLETTER_SECRET_KEY =
   process.env.TURNSTILE_NEWSLETTER_SECRET_KEY;
@@ -46,30 +46,21 @@ export const newsletter = {
       }
 
       try {
-        const result = await createSubscriber({
+        const result = await subscribeToNewsletter("homepage", {
           email: input.email,
           firstname: input.name,
         });
-
-        if (!result.success) {
-          throw new Error(result.message);
+        if (result.outcome === "subscribed") {
+          return { success: true, subscriptionId: result.subscriptionId };
         }
-
-        return {
-          success: true,
-          message: result.message,
-          subscriptionId: result.data.id,
-        };
-      } catch (error) {
-        console.error("Newsletter subscription error:", error);
-
-        const errorMessage =
-          error instanceof Error
-            ? error.message
-            : "Failed to subscribe to newsletter. Please try again.";
-
-        throw new Error(errorMessage);
+      } catch {
+        console.error("Homepage newsletter subscription failed");
       }
+
+      throw new ActionError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "Failed to subscribe to newsletter. Please try again.",
+      });
     },
   }),
 };

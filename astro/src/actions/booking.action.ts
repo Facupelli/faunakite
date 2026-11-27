@@ -23,6 +23,7 @@ import {
 import { notifyDeveloper, notifyDeveloperSafe } from "../error-notification";
 import { reservationSchema } from "../components/booking/booking-form.schema";
 import { logCanonicalLine, type BookingContext } from "./booking.action.types";
+import { subscribeToNewsletter } from "../modules/newsletter/sender-net/subscribe";
 
 import { site } from "../i18n/routes.mjs";
 
@@ -259,6 +260,18 @@ export const book = {
             "qr_generation",
             "email_delivery",
           );
+        }
+      }
+
+      if (input.newsletterOptIn === true) {
+        try {
+          const { outcome } = await subscribeToNewsletter("booking", {
+            email: input.customerEmail,
+          });
+          bookingContext.steps.newsletter_subscription = { outcome };
+        } catch {
+          bookingContext.steps.newsletter_subscription = { outcome: "failed" };
+          bookingContext.degraded_services.push("newsletter_subscription");
         }
       }
 

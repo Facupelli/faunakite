@@ -99,7 +99,10 @@ export const reservationSchema = z
       )
       .nullish(),
     referralSourceOther: z.string().optional(),
-    newsletterOptIn: z.coerce.boolean().default(false),
+    newsletterOptIn: z.preprocess(
+      (value) => value === true || value === "true",
+      z.boolean(),
+    ),
   })
   .refine((data) => data.departureDate > data.arrivalDate, {
     message: "Departure date must be after arrival date",
