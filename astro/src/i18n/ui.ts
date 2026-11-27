@@ -39,6 +39,12 @@ export const ui = {
     en: "At FAUNA we believe kiteboarding is just the excuse to bring us together. What truly moves us is the people, the shared moments and that unique energy that happens between those who love wind, water and nature.",
     es: "En FAUNA creemos que el kite es solo la excusa para encontrarnos. Lo que realmente nos mueve es la gente, los momentos compartidos y esa energía única que se genera entre los que amamos el viento, el agua y la naturaleza.",
   },
+  "hero.description": {
+    en: "A kitesurf and wingfoil school in Cuesta del Viento, San Juan.",
+    es: "Escuela de kitesurf y wingfoil en Cuesta del Viento, San Juan.",
+  },
+  "hero.cta.courses": { en: "Explore our courses", es: "Explorá nuestros cursos" },
+  "hero.cta.spot": { en: "Discover the spot", es: "Conocé el spot" },
   "services.button": { en: "See More", es: "Ver Más" },
   "services.courses.title": { en: "Courses & Lessons", es: "Cursos & Clases" },
   "services.courses.summary": {

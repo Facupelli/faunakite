@@ -1,82 +1,97 @@
 ---
-import { useTranslations } from "../../i18n/utils";
-import BrushStain from "../../components/svg/newsletter-background.astro";
 import { Image } from "astro:assets";
-import desktopHeroImage from "../../assets/hero/hero-desktop.webp";
-import mobileHeroImage from "../../assets/hero/hero-mobile.webp";
+import { Icon } from "astro-icon/components";
+import { marketingPath, type Locale } from "../../i18n/routes.mjs";
+import { useTranslations } from "../../i18n/utils";
+import heroImage from "../../assets/hero/hero-desktop.webp";
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
-const t = useTranslations(lang);
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const actions = [
+  {
+    label: t("hero.cta.courses"),
+    href: marketingPath(locale, "services/clases"),
+    style: "border-transparent bg-[color-mix(in_srgb,var(--color-brand-red),var(--color-brand-blue)_16%)] text-white hover:bg-white hover:text-brand-blue max-md:w-full max-md:min-h-11 max-md:justify-center max-md:text-center",
+  },
+  {
+    label: t("hero.cta.spot"),
+    href: marketingPath(locale, "cuesta-del-viento"),
+    style: "border-white bg-transparent text-white hover:inset-ring-1 hover:inset-ring-white max-md:hidden",
+  },
+];
+
+// On mobile, object-cover scales the landscape image to at least the hero's viewport height.
+const imageSizes = "(min-width: 48rem) 100vw, max(100vw, 178dvh)";
 ---
 
 <section
-  class="relative h-dvh w-full flex items-center px-0 md:px-20 bg-brand-blue"
+  class="relative flex min-h-dvh items-start bg-brand-blue px-4 pt-[max(7rem,16dvh)] pb-10 sm:px-8 sm:pb-12 md:items-center md:pt-28 lg:min-h-[91dvh] lg:px-10 lg:pb-[max(3rem,12svh)]"
 >
-  <div class="absolute inset-0">
+  <div class="absolute inset-0 lg:-bottom-24">
     <Image
-      src={mobileHeroImage}
+      src={heroImage}
       alt=""
+      loading="eager"
       fetchpriority="high"
-      class="w-full h-full md:hidden object-cover object-[80%_50%]"
-      widths={[400, 600]}
-      sizes="(max-width: 768px) 100vw, 0px"
-      quality={95}
-      format="webp"
+      class="h-full w-full object-cover object-[72%_50%] md:object-bottom"
+      widths={[1280, 1920, 2400, 3000]}
+      sizes={imageSizes}
     />
   </div>
 
-  <!-- Mobile Overlay (hidden on md and up) -->
-  <div class="absolute inset-0 md:hidden bg-brand-blue/30"></div>
+  <div class="mobile-hero-overlay pointer-events-none absolute inset-0 md:hidden" aria-hidden="true"></div>
   <div
-    class="absolute bottom-0 w-full h-[100px] md:hidden bg-linear-to-b from-transparent to-brand-blue"
-  >
-  </div>
-
+    class="absolute inset-0 hidden bg-linear-to-r from-brand-blue/85 via-brand-blue/40 to-transparent md:block lg:-bottom-24"
+  ></div>
   <div
-    class="relative z-20 space-y-8 md:space-y-4 flex flex-col justify-between px-4 h-[calc(100dvh-80px)] pt-20 md:pt-0 md:h-auto"
-  >
-    <div class="max-w-4xl mx-auto">
-      <h1 class="font-bold tracking-tight text-balance">
-        <span
-          class="relative z-30 block text-4xl md:text-5xl uppercase lg:text-6xl"
-        >
-          {t("hero.title.white")}
-        </span>
+    class="absolute inset-x-0 bottom-0 hidden h-24 bg-linear-to-t from-brand-blue md:block lg:-bottom-24 lg:h-8 lg:from-brand-light"
+  ></div>
 
-        <span
-          class="relative text-brand-red block text-shadow-2xs text-shadow-brand-blue"
-        >
-          <span class="relative font-salted text-5xl md:text-7xl">
-            <span
-              class="absolute inset-0 pointer-events-none z-0"
-              aria-hidden="true"
-            >
-              <BrushStain class="w-full h-full text-celeste-2 scale-y-75" />
-            </span>
+  <div class="relative z-20 flex w-full max-w-4xl flex-col gap-5 max-md:self-stretch lg:mx-auto lg:max-w-7xl">
+    <h1 class="max-w-4xl font-bold tracking-tight text-balance">
+      <span class="relative z-30 block text-4xl uppercase md:text-5xl lg:text-6xl">
+        {t("hero.title.white")}
+      </span>
 
-            <span class="relative z-10 pr-10">
-              {t("hero.title.red")}
-            </span>
-          </span>
-        </span>
-      </h1>
+      <span class="block font-salted text-5xl text-brand-red md:text-7xl md:text-shadow-2xs md:text-shadow-brand-blue">
+        {t("hero.title.red")}
+      </span>
+    </h1>
+
+    <p class="max-w-[30ch] text-base/5 font-normal text-pretty md:max-w-xl md:text-xl md:leading-relaxed">
+      {t("hero.description")}
+    </p>
+
+    <div class="mt-auto flex flex-wrap gap-3 md:mt-4">
+      {actions.map(({ label, href, style }) => (
+        <a
+          href={href}
+          class:list={[
+            "inline-flex min-h-12 items-center gap-2 rounded-full border px-5 py-2 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+            style,
+          ]}
+        >
+          {label}
+          <Icon name="arrow-right" class="size-4 shrink-0" aria-hidden="true" />
+        </a>
+      ))}
     </div>
   </div>
-
-  <!-- DESKTOP Background Image  -->
-  <div
-    class="absolute inset-0 h-[calc(100dvh+100px)] z-10 bg-linear-to-r from-brand-blue/50 to-transparent"
-  >
-  </div>
-
-  <div class="absolute inset-0 h-[calc(100dvh+100px)]">
-    <Image
-      src={desktopHeroImage}
-      alt=""
-      fetchpriority="high"
-      class="w-full h-full z-0 md:block hidden object-cover object-[50%_100%]"
-      widths={[1920, 2400, 3000]}
-      sizes="100vw"
-    />
-  </div>
 </section>
+
+<style>
+  .mobile-hero-overlay {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-brand-blue) 72%, transparent),
+        color-mix(in srgb, var(--color-brand-blue) 45%, transparent) 65%,
+        transparent
+      ),
+      linear-gradient(to bottom, transparent 77%, var(--color-brand-blue));
+  }
+</style>
