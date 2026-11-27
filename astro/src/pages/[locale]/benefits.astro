@@ -3,7 +3,7 @@ import { getAllies } from "../../modules/allies/utils";
 import Footer from "../../components/footer.astro";
 import Nav from "../../components/nav.astro";
 import Layout from "../../layouts/Layout.astro";
-import Seo from "../../components/seo.astro";
+import { marketingSeo } from "../../seo";
 import { urlFor } from "../../modules/news/image.utils";
 import TheSpotTopSeparator from "../../components/svg/the-spot-top-separator.astro";
 import AboutUsUnderSeparator from "../../components/svg/about-us-under-separator.astro";
@@ -12,14 +12,15 @@ import { Icon } from "astro-icon/components";
 import headerImage from "../../assets/headers/header-1.webp";
 import { Image } from "astro:assets";
 
-import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+import { locales } from "../../i18n/routes.mjs";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
-const page = marketingIdentity(lang, "benefits");
+const seo = marketingSeo("benefits", lang);
+const { page } = seo;
 const t = useTranslations(lang);
 
 const allies = await getAllies(lang);
@@ -59,14 +60,8 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
 }
 ---
 
-<Layout title="Fauna Aliados" locale={lang}>
+<Layout seo={seo}>
   <Fragment slot="head">
-    <Seo page={page} />
-    <meta
-      name="description"
-      content="Aliados Fauna: hoteles, restaurantes y experiencias recomendadas en Cuesta del Viento y alrededores. Beneficios exclusivos para alumnos FAUNA y una red de amigos que comparten el espíritu del kite y la buena energía."
-    />
-
     {
       allies[0]?.image && (
         <>
@@ -92,7 +87,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
       <div class="absolute inset-0">
         <Image
           src={headerImage}
-          alt="Header background"
+          alt=""
           fetchpriority="high"
           class="w-full h-full object-cover object-[80%_40%]"
           widths={[640, 768, 1024, 1280, 1536]}
@@ -175,7 +170,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
                               src={getOptimizedImageUrl(ally.image, 800)}
                               srcset={generateSrcSet(ally.image)}
                               sizes="(max-width: 768px) 100vw, 50vw"
-                              alt={ally.image.alt || ally.title}
+                              alt={ally.image.alt?.trim() || ""}
                               width="800"
                               height="800"
                               loading={index < 2 ? "eager" : "lazy"}

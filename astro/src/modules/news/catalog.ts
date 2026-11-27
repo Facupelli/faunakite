@@ -88,6 +88,20 @@ export function buildNewsCatalog(documents: NewsDocument[], warn: (message: stri
   return catalog;
 }
 
+export function newsDescription({ summary, body }: Pick<News, "summary" | "body">) {
+  const normalize = (text: string) => text.replace(/\s+/g, " ").trim();
+  const text = normalize(summary ?? "") || normalize(body
+    .filter((block) => block?._type === "block")
+    .map((block) => block.children?.map((span) => span?._type === "span" ? span.text : "").join(""))
+    .join(" "));
+
+  const chars = Array.from(text);
+  if (chars.length <= 160) return text;
+  const prefix = chars.slice(0, 159).join("");
+  const end = (chars[159] === " " ? prefix : prefix.replace(/\s+\S*$/, "")).trimEnd();
+  return /[.!?…]$/.test(end) ? end : `${end}…`;
+}
+
 export function selectLatestNews(posts: News[], excludeId?: string) {
   return posts.filter((post) => post._id !== excludeId).slice(0, 3);
 }

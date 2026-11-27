@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Seo from "../../components/seo.astro";
+import { marketingSeo } from "../../seo";
 import { formatDate } from "../../modules/news/date.utils";
 import { getNews, type News } from "../../modules/news/utils";
 import Nav from "../../components/nav.astro";
@@ -10,14 +10,15 @@ import { urlFor } from "../../modules/news/image.utils";
 import { Image } from "astro:assets";
 import headerImage from "../../assets/hero/hero-desktop.webp";
 
-import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+import { locales } from "../../i18n/routes.mjs";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
-const page = marketingIdentity(lang, "news");
+const seo = marketingSeo("news", lang);
+const { page } = seo;
 const posts: News[] = await getNews(lang);
 
 function getOptimizedImageUrl(
@@ -38,39 +39,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
 }
 ---
 
-<Layout title="Noticias | Fauna Kite " locale={Astro.params.locale}>
-  <Fragment slot="head">
-    <Seo page={page} />
-    <meta
-      name="description"
-      content="Últimas noticias de FAUNA Kite. Eventos, competencias, y todo el mundo del kitesurf en Cuesta del Viento y Argentina."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FAUNA Kite" />
-    <meta property="og:title" content="Noticias | FAUNA Kite" />
-    <meta
-      property="og:description"
-      content="Últimas noticias de FAUNA Kite. Eventos, competencias, y todo el mundo del kitesurf en Cuesta del Viento y Argentina."
-    />
-    <meta
-      property="og:url"
-      content={new URL(page.path, Astro.site).href}
-    />
-    <meta
-      property="og:image"
-      content="https://faunakite.com/og/fauna-news.jpg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Noticias | FAUNA Kite" />
-    <meta
-      name="twitter:description"
-      content="Últimas noticias de FAUNA Kite. Eventos, competencias, y todo el mundo del kitesurf en Cuesta del Viento y Argentina."
-    />
-    <meta
-      name="twitter:image"
-      content="https://faunakite.com/og/fauna-news.jpg"
-    />
-  </Fragment>
+<Layout seo={seo}>
   <header>
     <Nav page={page} />
   </header>
@@ -80,7 +49,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
       <div class="absolute inset-0">
         <Image
           src={headerImage}
-          alt="Header background"
+          alt=""
           fetchpriority="high"
           class="w-full h-full object-cover object-[80%_70%]"
           widths={[640, 768, 1024, 1280, 1920]}
@@ -135,7 +104,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
                           src={getOptimizedImageUrl(post.images[0], 300)}
                           srcset={getImageSrcSet(post.images[0], [300, 600])}
                           sizes="(max-width: 768px) 100px, 300px"
-                          alt={post.images[0].alt}
+                          alt={post.images[0].alt?.trim() || ""}
                           loading="lazy"
                           decoding="async"
                           class="object-cover w-full h-full rounded-sm"

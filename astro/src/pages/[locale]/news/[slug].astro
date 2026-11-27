@@ -3,7 +3,8 @@ import { PortableText } from "astro-portabletext";
 import { locales } from "../../../i18n/routes.mjs";
 import { getNews, type News, getLatestNews } from "../../../modules/news/utils";
 import Layout from "../../../layouts/Layout.astro";
-import Seo from "../../../components/seo.astro";
+import { newsDescription } from "../../../modules/news/catalog";
+import type { SeoMetadata } from "../../../seo";
 import { urlFor } from "../../../modules/news/image.utils";
 import { formatDate } from "../../../modules/news/date.utils";
 import Nav from "../../../components/nav.astro";
@@ -29,6 +30,14 @@ const { page } = post;
 const lang = page.locale;
 const t = useTranslations(lang);
 const morePosts = await getLatestNews(lang, post._id);
+const cover = post.images?.[0];
+const seo: SeoMetadata = {
+  kind: "article",
+  page,
+  name: post.title,
+  description: newsDescription(post),
+  image: cover?.asset ? urlFor(cover).width(1200).fit("max").format("jpg").quality(85).url() : undefined,
+};
 
 function getOptimizedImageUrl(
   image: any,
@@ -46,9 +55,8 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
 }
 ---
 
-<Layout title={`${post.title} | Fauna Kite`} locale={lang}>
+<Layout seo={seo}>
   <Fragment slot="head">
-    <Seo page={page} />
     {
       post?.images && (
         <>
@@ -119,7 +127,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
                               src={getOptimizedImageUrl(post.images[0], 800)}
                               srcset={generateSrcSet(post.images[0])}
                               sizes="(max-width: 768px) 100vw, 50vw"
-                              alt={post.images[0].alt || post.title}
+                              alt={post.images[0].alt?.trim() || ""}
                               width="800"
                               height="800"
                               class="object-cover w-full h-full rounded-2xl"
@@ -171,7 +179,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
             </article>
 
             <aside class="md:basis-[25%] space-y-4">
-              <p class="font-bold text-xl font-salted">{t("news.more-news")}</p>
+              <h2 class="font-bold text-xl font-salted">{t("news.more-news")}</h2>
               <div class="grid gap-10">
                 {
                   morePosts.length >= 1 &&
@@ -207,7 +215,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
                               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               src={getOptimizedImageUrl(post.images[0], 200)}
                               loading="lazy"
-                              alt={post.images[0].alt}
+                              alt={post.images[0].alt?.trim() || ""}
                             />
                           </div>
                         ) : (

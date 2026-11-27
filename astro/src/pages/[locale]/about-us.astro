@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Nav from "../../components/nav.astro";
 import Layout from "../../layouts/Layout.astro";
-import Seo from "../../components/seo.astro";
+import { marketingSeo } from "../../seo";
 import AboutUsUnderSeparator from "../../components/svg/about-us-under-separator.astro";
 import Footer from "../../components/footer.astro";
 import CommunityTopSeparator from "../../components/svg/community-top-separator.astro";
@@ -21,14 +21,15 @@ import MikaelPhoto from "../../assets/about-us/team/mikael.webp";
 import EmaPhoto from "../../assets/about-us/team/emaa.webp";
 import PiliPhoto from "../../assets/about-us/team/pili.webp";
 
-import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+import { locales } from "../../i18n/routes.mjs";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
-const page = marketingIdentity(lang, "about-us");
+const seo = marketingSeo("about-us", lang);
+const { page } = seo;
 const t = useTranslations(lang);
 
 const team = [
@@ -90,30 +91,7 @@ const team = [
 ];
 ---
 
-<Layout title="Quienes Somos | Fauna Kite " locale={Astro.params.locale}>
-  <Fragment slot="head">
-    <Seo page={page} />
-    <meta name="description" content={t("about.meta.description")} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FAUNA Kite" />
-    <meta property="og:title" content="Quiénes Somos | FAUNA Kite" />
-    <meta property="og:description" content={t("about.meta.description")} />
-    <meta
-      property="og:url"
-      content={new URL(page.path, Astro.site).href}
-    />
-    <meta
-      property="og:image"
-      content="https://faunakite.com/og/fauna-about.jpg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Quiénes Somos | FAUNA Kite" />
-    <meta name="twitter:description" content={t("about.meta.description")} />
-    <meta
-      name="twitter:image"
-      content="https://faunakite.com/og/fauna-about.jpg"
-    />
-  </Fragment>
+<Layout seo={seo}>
 
   <header>
     <Nav page={page} />
@@ -124,7 +102,7 @@ const team = [
       <div class="absolute inset-0">
         <Image
           src={headerImage}
-          alt="Header background"
+          alt=""
           fetchpriority="high"
           class="w-full h-full object-cover object-[80%_60%]"
           widths={[640, 768, 1024, 1280, 1536]}
@@ -176,9 +154,9 @@ const team = [
 
         <div class="max-w-7xl mx-auto px-4 py-20">
           <div class="pb-10 text-brand-blue space-y-4">
-            <h3 class="font-bold uppercase text-4xl md:text-6xl">
+            <h2 class="font-bold uppercase text-4xl md:text-6xl">
               {t("about.team.title")}
-            </h3>
+            </h2>
           </div>
 
           <div
@@ -191,7 +169,7 @@ const team = [
                     <div class="h-[250px] md:h-[350px] relative overflow-hidden">
                       <Image
                         src={member.image}
-                        alt={`${member.name} - ${member.position} en FAUNA Kite`}
+                        alt=""
                         class={`w-full h-full object-cover rounded-xl ${member.objectPosition}`}
                       />
                       <div class="absolute bg-linear-to-t from-black/40 to-transparent h-[25%] w-full bottom-0 rounded-xl" />
@@ -234,11 +212,11 @@ const team = [
         <!-- NUESTRA HISTORIA -->
         <div class="pb-20">
           <div class="max-w-7xl mx-auto px-4 pt-20">
-            <h3
+            <h2
               class="font-bold uppercase text-4xl md:text-6xl text-brand-blue pb-10"
             >
               {t("about.history.title")}
-            </h3>
+            </h2>
           </div>
 
           <div class="">
@@ -256,7 +234,7 @@ const team = [
               <div class="relative md:col-span-8 py-8 md:py-4 md:px-12 px-4">
                 <img
                   src={aboutUsPhoto1.src}
-                  alt="About Us Photo 1"
+                  alt={lang === "es" ? "Grupo en la caja de una camioneta en Cuesta del Viento" : "Group in the back of a pickup truck in Cuesta del Viento"}
                   class="w-full h-full object-cover rounded-md md:[clip-path:polygon(5%_0,100%_0,100%_100%,5%_100%,0_50%)]"
                 />
               </div>
@@ -280,7 +258,7 @@ const team = [
               >
                 <img
                   src={aboutUsPhoto2.src}
-                  alt="About Us Photo 2"
+                  alt={lang === "es" ? "Grupo en la orilla con equipos de kite" : "Group on the shore with kite gear"}
                   class="w-full h-full object-cover rounded-md object-[30%_40%] md:[clip-path:polygon(0_0,95%_0,100%_50%,95%_100%,0_100%)]"
                 />
               </div>
@@ -302,7 +280,7 @@ const team = [
               <div class="relative md:col-span-8 py-8 md:py-4 md:px-12 px-4">
                 <img
                   src={aboutUsPhoto3.src}
-                  alt="About Us Photo 3"
+                  alt={lang === "es" ? "Kitesurfistas en el agua, cerca de la orilla" : "Kitesurfers on the water near the shore"}
                   class="w-full h-full object-cover rounded-md md:[clip-path:polygon(5%_0,100%_0,100%_100%,5%_100%,0_50%)]"
                 />
               </div>
@@ -326,7 +304,7 @@ const team = [
               >
                 <img
                   src={aboutUsPhoto4.src}
-                  alt="About Us Photo 4"
+                  alt={lang === "es" ? "Kitesurfista saltando delante de las montañas" : "Kitesurfer jumping in front of the mountains"}
                   class="w-full h-full object-cover rounded-md md:[clip-path:polygon(0_0,95%_0,100%_50%,95%_100%,0_100%)]"
                 />
               </div>
@@ -343,11 +321,11 @@ const team = [
             <div class="flex flex-col md:flex-row items-center gap-30 py-10">
               <div class="md:basis-3/5 grid place-content-center">
                 <div class="space-y-8 text-xl leading-relaxed tracking-wide">
-                  <p
+                  <h2
                     class="text-center text-4xl font-salted uppercase font-bold md:text-left"
                   >
                     {t("about.present.title")}
-                  </p>
+                  </h2>
                   <p>
                     {t("about.present.p1")}
                   </p>

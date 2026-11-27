@@ -15,7 +15,7 @@ const t = useTranslations(lang);
   <div class="absolute inset-0">
     <Image
       src={mobileHeroImage}
-      alt="Header background"
+      alt=""
       fetchpriority="high"
       class="w-full h-full md:hidden object-cover object-[80%_50%]"
       widths={[400, 600]}
@@ -36,14 +36,14 @@ const t = useTranslations(lang);
     class="relative z-20 space-y-8 md:space-y-4 flex flex-col justify-between px-4 h-[calc(100dvh-80px)] pt-20 md:pt-0 md:h-auto"
   >
     <div class="max-w-4xl mx-auto">
-      <div class="font-bold tracking-tight text-balance">
+      <h1 class="font-bold tracking-tight text-balance">
         <span
           class="relative z-30 block text-4xl md:text-5xl uppercase lg:text-6xl"
         >
           {t("hero.title.white")}
         </span>
 
-        <div
+        <span
           class="relative text-brand-red block text-shadow-2xs text-shadow-brand-blue"
         >
           <span class="relative font-salted text-5xl md:text-7xl">
@@ -58,8 +58,8 @@ const t = useTranslations(lang);
               {t("hero.title.red")}
             </span>
           </span>
-        </div>
-      </div>
+        </span>
+      </h1>
     </div>
   </div>
 
@@ -72,7 +72,7 @@ const t = useTranslations(lang);
   <div class="absolute inset-0 h-[calc(100dvh+100px)]">
     <Image
       src={desktopHeroImage}
-      alt="Header background"
+      alt=""
       fetchpriority="high"
       class="w-full h-full z-0 md:block hidden object-cover object-[50%_100%]"
       widths={[1920, 2400, 3000]}

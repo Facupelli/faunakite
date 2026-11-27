@@ -33,19 +33,19 @@ const pastKitecamps: Kitecamp[] = await getPastKitecamps(lang);
 const images = [
   {
     src: KitecampPhoto3.src,
-    alt: "KiteCamp",
+    alt: lang === "es" ? "Participantes del camp reunidos frente al agua" : "Camp participants gathered by the water",
   },
   {
     src: KitecampPhoto1.src,
-    alt: "KiteCamp",
+    alt: lang === "es" ? "Grupo del camp en la caja de una camioneta" : "Camp group in the back of a pickup truck",
   },
   {
     src: KitecampPhoto2.src,
-    alt: "KiteCamp",
+    alt: lang === "es" ? "Participantes del camp posando juntos en la orilla" : "Camp participants posing together on the shore",
   },
   {
     src: KitecampPhoto4.src,
-    alt: "KiteCamp",
+    alt: lang === "es" ? "Grupo reunido alrededor de un fogón" : "Group gathered around a fire",
   },
 ];
 
@@ -74,7 +74,7 @@ Fecha: ${date}
     id="kitecamps-container"
   >
     <div class="text-brand-blue max-w-prose text-lg space-y-4 px-4">
-      <h1 class="font-bold text-2xl md:text-4xl">KITE CAMP</h1>
+      <h2 class="font-bold text-2xl md:text-4xl">KITE CAMP</h2>
 
       <p>
         {t("services.kitecamps.intro.p1")}
@@ -147,9 +147,9 @@ Fecha: ${date}
               return (
                 <div class="grid md:grid-cols-2 ">
                   <div class="bg-white/50 p-6 space-y-4">
-                    <p class="font-bold text-2xl md:text-3xl font-salted">
+                    <h3 class="font-bold text-2xl md:text-3xl font-salted">
                       {kitecamp.title}
-                    </p>
+                    </h3>
                     <p>{kitecamp.description}</p>
                   </div>
                   <div class="relative flex justify-center items-center p-6">
@@ -191,9 +191,9 @@ Fecha: ${date}
           pastKitecamps.map((kitecamp) => (
             <div class="grid grid-cols-2 ">
               <div class="bg-white/50 p-6 flex items-center">
-                <p class="font-bold text-2xl md:text-3xl font-salted">
+                <h3 class="font-bold text-2xl md:text-3xl font-salted">
                   {kitecamp.title}
-                </p>
+                </h3>
               </div>
               <div class="relative flex justify-center items-center p-6">
                 <div class="relative z-10 flex flex-col items-center gap-4">

@@ -26,36 +26,6 @@ export const ui = {
     en: "Book your Fauna experience.",
   },
 
-  // HOME PAGE - HEADER
-  "layout.home.title": {
-    es: "Fauna Kite Escuela de Kitesurf",
-    en: "Fauna Kite Kitesurf School",
-  },
-  "meta.description": {
-    es: "Fauna Kite es más que una escuela de kitesurf en Cuesta del Viento: una comunidad unida por el viento, el deporte y la naturaleza. Aprendé kite, conectá con personas reales y viví el kite como una forma de vida.",
-    en: "Fauna Kite is more than a kitesurf school in Cuesta del Viento: a community united by the wind, sport, and nature. Learn kite, connect with real people, and live kite as a way of life.",
-  },
-  "og.title": {
-    es: "FAUNA Kite – Comunidad de Vientos",
-    en: "FAUNA Kite – Wind Community",
-  },
-  "og.description": {
-    es: "Más que una escuela de kitesurf en Cuesta del Viento. Aprendé, conectá y viví el kite como una forma de vida.",
-    en: "More than a kitesurf school in Cuesta del Viento. Learn, connect, and live kite as a way of life.",
-  },
-  "twitter.title": {
-    es: "FAUNA Kite – Comunidad de vientos",
-    en: "FAUNA Kite – Wind Community",
-  },
-  "twitter.description": {
-    es: "Escuela y comunidad de kitesurf en Cuesta del Viento. Naturaleza, aprendizaje y buena energía.",
-    en: "Kitesurf school and community in Cuesta del Viento. Nature, learning, and good energy.",
-  },
-  "schema.description": {
-    es: "Escuela y comunidad de kitesurf y wingfoil en Cuesta del Viento, San Juan.",
-    en: "Kitesurf and wingfoil school and community in Cuesta del Viento, San Juan.",
-  },
-
   // HOME PAGE
   "hero.title.white": {
     en: "More Than a Kite School",
@@ -695,15 +665,6 @@ export const ui = {
     en: "Group dinners, music, outings, and epic sunsets",
   },
 
-  // ABOUT
-  // ======================
-  // ABOUT – META
-  // ======================
-  "about.meta.description": {
-    es: "Conocé la historia de FAUNA Kite: una escuela nacida de la amistad, el viento y la pasión por la naturaleza. Nuestra filosofía, valores y comunidad en Cuesta del Viento.",
-    en: "Discover the story of FAUNA Kite: a school born from friendship, wind, and a passion for nature. Our philosophy, values, and community in Cuesta del Viento.",
-  },
-
   // ======================
   // ABOUT – HERO
   // ======================
@@ -873,14 +834,6 @@ export const ui = {
   },
 
   // THE SPOT PAGE: CUESTA DEL VIENTO
-  // ======================
-  // META
-  // ======================
-  "the-spot.meta.description": {
-    es: "Cuesta del Viento, San Juan: uno de los mejores spots de kitesurf del mundo. Más de 300 días de viento al año, paisajes únicos entre montañas y una comunidad que vive el kite con pasión.",
-    en: "Cuesta del Viento, San Juan: one of the best kitesurf spots in the world. More than 300 windy days a year, unique mountain landscapes, and a community that lives kitesurfing with passion.",
-  },
-
   // ======================
   // INTRO
   // ======================

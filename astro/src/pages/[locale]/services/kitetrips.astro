@@ -29,53 +29,53 @@ const t = useTranslations(lang);
 const carouselImages = [
   {
     src: Sicily2Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Vista aérea de la laguna de Lo Stagnone" : "Aerial view of the Lo Stagnone lagoon",
   },
   {
     src: Sicily1Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Kitesurfista saltando sobre la laguna de Lo Stagnone" : "Kitesurfer jumping above the Lo Stagnone lagoon",
   },
   {
     src: Sicily3Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Tres participantes con equipo de kite junto al agua" : "Three participants with kite gear by the water",
   },
   {
     src: Sicily4Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Kitesurfista navegando en la laguna" : "Kitesurfer riding in the lagoon",
   },
   {
     src: Sicily5Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Foto de grupo en una embarcación" : "Group photo aboard a boat",
   },
   {
     src: Sicily6Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Cometas y siluetas en la orilla al atardecer" : "Kites and silhouettes on the shore at sunset",
   },
   {
     src: Sicily7Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Excursión en bote inflable por aguas turquesas" : "Inflatable boat outing on turquoise waters",
   },
   {
     src: Sicily8Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Kitesurfista saltando con su tabla sobre el agua" : "Kitesurfer jumping above the water with a board",
     className: "object-[50%_90%]",
   },
   {
     src: Sicily9Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Platos servidos en una mesa al aire libre" : "Food served at an outdoor table",
   },
   {
     src: Sicily11Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Comida compartida frente al agua" : "Group meal by the water",
   },
   {
     src: Sicily12Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Selfie del grupo durante el viaje" : "Group selfie during the trip",
     className: "object-[50%_15%]",
   },
   {
     src: Sicily13Photo,
-    alt: "Lo Stagnone, Sicilia",
+    alt: lang === "es" ? "Participantes tomando sol a bordo" : "Trip participants relaxing in the sun aboard a boat",
   },
 ];
 
@@ -228,12 +228,12 @@ const activities = [
             <div>
               <img
                 src={activity.image}
-                alt="Kitesurf, Sicilia"
+                alt=""
                 class={`object-cover size-[300px] rounded-t-2xl ${index === 0 && "object-[50%_90%]"}`}
               />
             </div>
             <div class="p-8 bg-white rounded-b-2xl space-y-4">
-              <p class="text-lg font-bold">{activity.title}</p>
+              <h3 class="text-lg font-bold">{activity.title}</h3>
               <p>{activity.description}</p>
             </div>
           </div>

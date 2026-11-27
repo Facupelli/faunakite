@@ -1,9 +1,14 @@
 ---
 import { useTranslations } from "../i18n/utils";
 
-import { marketingPath } from "../i18n/routes.mjs";
+import { marketingPath, type PageIdentity } from "../i18n/routes.mjs";
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
+interface Props {
+  page: PageIdentity;
+}
+
+const { page } = Astro.props;
+const lang = page.locale;
 const t = useTranslations(lang);
 
 const navLinks = [
@@ -36,20 +41,19 @@ const linkClass =
     class="w-full flex flex-col md:flex-row justify-center gap-4 md:gap-10 text-white font-bold uppercase"
   >
     {
-      navLinks.map((link) => (
-        <li>
+      navLinks.map((link) => {
+        const isCurrent = link.href === page.path;
+        const label = (
           <a
             href={link.href}
-            class={
-              Astro.url.pathname.startsWith(link.href)
-                ? activeLinkClass
-                : linkClass
-            }
+            class={Astro.url.pathname.startsWith(link.href) ? activeLinkClass : linkClass}
+            aria-current={isCurrent ? "page" : undefined}
           >
             {link.name}
           </a>
-        </li>
-      ))
+        );
+        return <li>{isCurrent ? <h1>{label}</h1> : label}</li>;
+      })
     }
   </ul>
 </nav>

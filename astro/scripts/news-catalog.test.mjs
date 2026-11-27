@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildNewsCatalog, selectLatestNews } from "../src/modules/news/catalog.ts";
+import { buildNewsCatalog, newsDescription, selectLatestNews } from "../src/modules/news/catalog.ts";
 
 const localized = (es, en) => [{ _key: "es", value: es }, { _key: "en", value: en }];
 const body = (text) => [{ _type: "block", children: [{ _type: "span", text }] }];
@@ -22,6 +22,17 @@ test("pairs different slugs by document without falling back to Spanish fields",
   assert.deepEqual(spanish.page.translations, english.page.translations);
   assert.equal(english.summary, undefined);
   assert.equal(english.ctaButton, undefined);
+  assert.equal(newsDescription(english), "English body");
+  assert.equal(newsDescription(spanish), "Resumen");
+});
+
+test("uses normalized localized text for article descriptions and shortens long excerpts", () => {
+  const paragraph = body("La escuela  en Cuesta\ndel Viento.");
+  paragraph[0].children.push({ _type: "span", text: "   Aprendé kite. " });
+  assert.equal(newsDescription({ summary: "   ", body: paragraph }), "La escuela en Cuesta del Viento. Aprendé kite.");
+
+  const excerpt = newsDescription({ body: body("Kitesurf in Cuesta del Viento ".repeat(10)) });
+  assert.equal(excerpt, `${"Kitesurf in Cuesta del Viento ".repeat(5)}Kitesurf…`);
 });
 
 test("skips incomplete locales before limiting listings and never pairs them", () => {

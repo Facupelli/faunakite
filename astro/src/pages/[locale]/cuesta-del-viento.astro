@@ -2,7 +2,7 @@
 import Footer from "../../components/footer.astro";
 import Nav from "../../components/nav.astro";
 import Layout from "../../layouts/Layout.astro";
-import Seo from "../../components/seo.astro";
+import { marketingSeo } from "../../seo";
 import TheSpotTopSeparator from "../../components/svg/the-spot-top-separator.astro";
 import AboutUsUnderSeparator from "../../components/svg/about-us-under-separator.astro";
 import { Icon } from "astro-icon/components";
@@ -26,66 +26,68 @@ import Spot15Photo from "../../assets/the-spot/spot-15.webp";
 import { KitetripsCarousel } from "../../components/spot/spot-carousel";
 import AmericaMapPhoto from "../../assets/the-spot/america-map.webp";
 
-import { locales, marketingIdentity, marketingPath } from "../../i18n/routes.mjs";
+import { locales, marketingPath } from "../../i18n/routes.mjs";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
+const lang = (Astro.params.locale || "es") as "en" | "es";
+
 const verticalImages = [
   {
     src: Spot1Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Vegetación al pie de las montañas" : "Vegetation at the foot of the mountains",
   },
   {
     src: Spot2Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Kitesurf en Cuesta del Viento al atardecer" : "Kitesurfing in Cuesta del Viento at sunset",
   },
   {
     src: Spot3Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Cielo azul con nubes sobre los cerros" : "Blue sky and clouds above the hills",
   },
   {
     src: Spot4Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Una persona camina junto a una pared de roca" : "A person walks beside a rock face",
   },
   {
     src: Spot12Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Kitesurfista en el aire frente a una ladera rocosa" : "Kitesurfer in the air in front of a rocky slope",
     className: "object-[70%_50%]",
   },
   {
     src: Spot9Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Cordón de cerros oscuros bajo las nubes" : "Dark ridgeline beneath the clouds",
   },
   {
     src: Spot5Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Paredes de roca erosionada" : "Eroded rock faces",
   },
   {
     src: Spot11Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Kitesurfista haciendo un giro sobre el agua" : "Kitesurfer carving across the water",
     className: "object-[50%_30%]",
   },
   {
     src: Spot6Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Rayos de sol sobre un valle entre las montañas" : "Sunlight breaking through over a mountain valley",
   },
   {
     src: Spot15Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Dos kitesurfistas en la orilla de Cuesta del Viento" : "Two kitesurfers on the shore of Cuesta del Viento",
   },
   {
     src: Spot7Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Nubes anaranjadas sobre los cerros al atardecer" : "Orange clouds above the hills at sunset",
   },
   {
     src: Spot8Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Nubes rosadas sobre el paisaje árido" : "Pink clouds over the arid landscape",
   },
   {
     src: Spot10Photo,
-    alt: "Cuesta del Viento",
+    alt: lang === "es" ? "Kitesurfista haciendo una maniobra invertida sobre el agua" : "Kitesurfer performing an inverted trick above the water",
   },
 ];
 
@@ -118,8 +120,8 @@ const optimizedVertical = await Promise.all(
   }),
 );
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
-const page = marketingIdentity(lang, "cuesta-del-viento");
+const seo = marketingSeo("cuesta-del-viento", lang);
+const { page } = seo;
 const benefitsPath = marketingPath(lang, "benefits");
 const t = useTranslations(lang);
 
@@ -181,30 +183,7 @@ const moreThanKiteItems = [
 ];
 ---
 
-<Layout title="Cuesta del Viento | Fauna Kite " locale={Astro.params.locale}>
-  <Fragment slot="head">
-    <Seo page={page} />
-    <meta name="description" content={t("the-spot.meta.description")} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FAUNA Kite" />
-    <meta property="og:title" content="Cuesta del Viento | FAUNA Kite" />
-    <meta property="og:description" content={t("the-spot.meta.description")} />
-    <meta
-      property="og:url"
-      content={new URL(page.path, Astro.site).href}
-    />
-    <meta
-      property="og:image"
-      content="https://faunakite.com/og/fauna-cuesta-del-viento.jpg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cuesta del Viento | FAUNA Kite" />
-    <meta name="twitter:description" content={t("the-spot.meta.description")} />
-    <meta
-      name="twitter:image"
-      content="https://faunakite.com/og/fauna-cuesta-del-viento.jpg"
-    />
-  </Fragment>
+<Layout seo={seo}>
 
   <header>
     <Nav page={page} />
@@ -215,7 +194,7 @@ const moreThanKiteItems = [
       <div class="absolute inset-0">
         <Image
           src={headerImage}
-          alt="Header background"
+          alt=""
           fetchpriority="high"
           class="w-full h-full object-cover object-[80%_55%]"
           widths={[640, 768, 1024, 1280, 1536]}
@@ -273,7 +252,7 @@ const moreThanKiteItems = [
                 </div>
 
                 <div class="pt-2 space-y-6">
-                  <p
+                  <h2
                     class="text-brand-blue font-bold uppercase text-3xl md:text-5xl"
                   >
                     <span>
@@ -282,7 +261,7 @@ const moreThanKiteItems = [
                     <span class="text-brand-red">
                       {t("the-spot.impression.title.2")}
                     </span>
-                  </p>
+                  </h2>
                   <p class="space-y-4 text-lg">
                     <span class="block">{t("the-spot.impression.p1")}</span>
                     <span class="block">{t("the-spot.impression.p2")}</span>
@@ -406,7 +385,7 @@ const moreThanKiteItems = [
               <div class="max-h-[500px]">
                 <Image
                   src={AmericaMapPhoto}
-                  alt="Map of America with pin on Cuesta del Viento"
+                  alt={lang === "es" ? "Mapa de América con la ubicación de Cuesta del Viento" : "Map of the Americas showing Cuesta del Viento"}
                   class="w-full h-full object-contain"
                 />
               </div>
@@ -464,7 +443,7 @@ const moreThanKiteItems = [
                         <div class="h-[230px] w-full rounded-2xl shadow-news-card">
                           <img
                             src={item.image}
-                            alt="Dique Cuesta del Viento"
+                            alt=""
                             class="rounded-2xl object-cover w-full h-full filter-bluish-dark"
                           />
                         </div>
@@ -564,6 +543,7 @@ const moreThanKiteItems = [
 
                   <div class="md:col-span-3 pt-10 md:pt-0">
                     <iframe
+                      title={lang === "es" ? "Mapa de Fauna Kite en Cuesta del Viento" : "Map of Fauna Kite in Cuesta del Viento"}
                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54467.75347765515!2d-69.1173416182144!3d-30.18664593872637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9684bb8638777e6d%3A0x44246635a8420f27!2sFauna%20Kite!5e0!3m2!1ses-419!2sar!4v1766591363583!5m2!1ses-419!2sar"
                       width="100%"
                       height="450"
@@ -583,7 +563,7 @@ const moreThanKiteItems = [
 
           <div class="max-w-7xl mx-auto pb-20 px-4">
             <div class="text-brand-blue text-4xl uppercase font-bold pb-20">
-              <p>{t("the-spot.tips.title")}</p>
+              <h2>{t("the-spot.tips.title")}</h2>
             </div>
 
             <div
@@ -596,9 +576,9 @@ const moreThanKiteItems = [
                 </div>
 
                 <div class="space-y-4">
-                  <p class="font-bold text-2xl font-salted">
+                  <h3 class="font-bold text-2xl font-salted">
                     {t("the-spot.tips.carpool.title")}
-                  </p>
+                  </h3>
                   <p class="text-brand-blue/90">
                     {t("the-spot.tips.carpool.text")}
                   </p>
@@ -620,9 +600,9 @@ const moreThanKiteItems = [
                 </div>
 
                 <div class="space-y-4">
-                  <p class="font-bold text-2xl font-salted">
+                  <h3 class="font-bold text-2xl font-salted">
                     {t("the-spot.tips.mobility.title")}
-                  </p>
+                  </h3>
                   <p class="text-brand-blue/90">
                     {t("the-spot.tips.mobility.text")}
                   </p>
@@ -636,9 +616,9 @@ const moreThanKiteItems = [
                 </div>
 
                 <div class="space-y-4">
-                  <p class="font-bold text-2xl font-salted">
+                  <h3 class="font-bold text-2xl font-salted">
                     {t("the-spot.tips.things-to-bring.title")}
-                  </p>
+                  </h3>
                   <p class="text-brand-blue/90">
                     {t("the-spot.tips.things-to-bring.text")}
                   </p>

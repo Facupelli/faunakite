@@ -10,22 +10,18 @@ import Newsletter from "../components/newsletter.astro";
 import TheSpot from "../components/the-spot.astro";
 import Testimonials from "../components/testimonials.astro";
 import HeroImage from "../components/heros/hero-image.astro";
-import { useTranslations } from "../i18n/utils";
-
-import type { PageIdentity } from "../i18n/routes.mjs";
+import type { Locale } from "../i18n/routes.mjs";
+import { marketingSeo } from "../seo";
 
 interface Props {
-  page: PageIdentity;
+  locale: Locale;
 }
 
-const { page } = Astro.props;
-const { locale } = page;
-const t = useTranslations(locale);
+const seo = marketingSeo("home", Astro.props.locale);
+const { page } = seo;
 ---
 
-<Layout title={t("layout.home.title")} locale={locale}>
-  <slot name="head" slot="head" />
-
+<Layout seo={seo}>
   <header>
     <Nav page={page} />
   </header>

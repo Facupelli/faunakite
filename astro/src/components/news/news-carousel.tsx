@@ -1,16 +1,16 @@
-import type { ImageAsset } from "sanity";
+import type { Image } from "@sanity/types";
 import Carousel from "../embla-carousel";
 import { urlFor } from "../../modules/news/image.utils";
 
 function getOptimizedImageUrl(
-  image: any,
+  image: Image,
   width: number,
   format: "webp" = "webp",
 ) {
   return urlFor(image).width(width).format(format).quality(85).url();
 }
 
-function generateSrcSet(image: any, format: "webp" = "webp") {
+function generateSrcSet(image: Image, format: "webp" = "webp") {
   const sizes = [400, 600, 800, 1000];
   return sizes
     .map((size) => `${getOptimizedImageUrl(image, size, format)} ${size}w`)
@@ -20,7 +20,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
 export default function NewsCarousel({
   images,
 }: {
-  images: ImageAsset & { alt?: string }[];
+  images: (Image & { alt?: string })[];
 }) {
   return (
     <Carousel
@@ -31,7 +31,7 @@ export default function NewsCarousel({
       loop={true}
       align="center"
     >
-      {images.map((image: any) => (
+      {images.map((image) => (
         <div className="h-80 w-full">
           <picture>
             {/* WebP */}
@@ -45,7 +45,7 @@ export default function NewsCarousel({
               src={getOptimizedImageUrl(image, 800)}
               srcSet={generateSrcSet(image)}
               sizes="(max-width: 768px) 100vw, 50vw"
-              alt={image.alt}
+              alt={image.alt?.trim() || ""}
               width="800"
               height="800"
               className="object-cover w-full h-full rounded-2xl"

@@ -28,7 +28,7 @@ const articleClass = aside ? "bg-white" : "bg-white";
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           src={urlFor(post.images[0]).width(500).height(300).url()}
           loading="lazy"
-          alt={post.images[0].alt}
+          alt={post.images[0].alt?.trim() || ""}
         />
       </div>
     ) : (

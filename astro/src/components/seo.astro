@@ -1,18 +1,45 @@
 ---
-import { locales, type PageIdentity } from "../i18n/routes.mjs";
+import { getImage } from "astro:assets";
+import { locales } from "../i18n/routes.mjs";
+import { brand, defaultSocialImage, seoTitle, structuredData, type SeoMetadata } from "../seo";
 
-interface Props {
-  page: PageIdentity;
-}
+type Props = SeoMetadata;
 
-const { page } = Astro.props;
+const seo = Astro.props;
+const { page, description, image } = seo;
 const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(page.path);
+const title = seoTitle(seo);
+const socialImage = url(!image ? defaultSocialImage : typeof image === "string" ? image : (
+  await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpeg", quality: 85 })
+).src);
 const hasTranslation = locales.some((locale) => locale !== page.locale && page.translations[locale]);
+const ogLocales = { es: "es_AR", en: "en_US" };
+// Sanity text is data, not HTML. Prevent a script-closing tag in CMS content.
+const jsonLd = JSON.stringify(structuredData(seo, canonical, socialImage)).replace(/</g, "\\u003c");
 ---
 
-<link rel="canonical" href={url(page.path)} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
 {hasTranslation && locales.map((locale) => {
   const path = page.translations[locale];
   return path && <link rel="alternate" hreflang={locale} href={url(path)} />;
 })}
 {page.fallback && <link rel="alternate" hreflang="x-default" href={url(page.fallback)} />}
+
+<meta property="og:type" content={seo.kind === "article" ? "article" : "website"} />
+<meta property="og:site_name" content={brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:locale" content={ogLocales[page.locale]} />
+{locales.map((locale) => locale !== page.locale && page.translations[locale] && (
+  <meta property="og:locale:alternate" content={ogLocales[locale]} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<script type="application/ld+json" set:html={jsonLd} />
