@@ -13,18 +13,15 @@ import aboutUsPhoto4 from "../../assets/about-us/historia-4.webp";
 import TheSpotTopSeparator from "../../components/svg/the-spot-top-separator.astro";
 import { useTranslations } from "../../i18n/utils";
 import headerImage from "../../assets/headers/header-2.webp";
-import FacuPhoto from "../../assets/about-us/team/facu.webp";
-import AugustoPhoto from "../../assets/about-us/team/augusto.webp";
-import FrancoPhoto from "../../assets/about-us/team/franco.webp";
-import LuccaPhoto from "../../assets/about-us/team/lucca.webp";
-import MikaelPhoto from "../../assets/about-us/team/mikael.webp";
-import EmaPhoto from "../../assets/about-us/team/emaa.webp";
-import PiliPhoto from "../../assets/about-us/team/pili.webp";
-
+import { sanityClient } from "sanity:client";
+import { urlFor } from "../../modules/news/image.utils";
+import { buildTeamCatalog, teamQuery, type TeamDocument, type TeamMember } from "../../modules/team/catalog";
 import { locales } from "../../i18n/routes.mjs";
 
-export function getStaticPaths() {
-  return locales.map((locale) => ({ params: { locale } }));
+export async function getStaticPaths() {
+  const documents = await sanityClient.withConfig({ perspective: "published" }).fetch<TeamDocument[]>(teamQuery);
+  const team = buildTeamCatalog(documents, console.warn);
+  return locales.map((locale) => ({ params: { locale }, props: { team: team[locale] } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
@@ -32,63 +29,15 @@ const seo = marketingSeo("about-us", lang);
 const { page } = seo;
 const t = useTranslations(lang);
 
-const team = [
-  {
-    name: "Lucca",
-    image: LuccaPhoto,
-    position: t("about.team.lucca.position"),
-    description: t("about.team.lucca.description"),
-    languages: t("about.team.lucca.languages"),
-    objectPosition: "object-top",
-  },
-  {
-    name: "Facu",
-    image: FacuPhoto,
-    position: t("about.team.facu.position"),
-    description: t("about.team.facu.description"),
-    languages: t("about.team.facu.languages"),
-    objectPosition: "object-bottom",
-  },
-  {
-    name: "Pili",
-    image: PiliPhoto,
-    position: t("about.team.pili.position"),
-    description: t("about.team.pili.description"),
-    languages: t("about.team.pili.languages"),
-    objectPosition: "",
-  },
-  {
-    name: "Augusto",
-    image: AugustoPhoto,
-    position: t("about.team.augusto.position"),
-    description: t("about.team.augusto.description"),
-    languages: t("about.team.augusto.languages"),
-    objectPosition: "object-top",
-  },
-  {
-    name: "Mikael",
-    image: MikaelPhoto,
-    position: t("about.team.mikael.position"),
-    description: t("about.team.mikael.description"),
-    languages: t("about.team.mikael.languages"),
-    objectPosition: "object-top",
-  },
-  {
-    name: "Franco",
-    image: FrancoPhoto,
-    position: t("about.team.franco.position"),
-    description: t("about.team.franco.description"),
-    languages: t("about.team.franco.languages"),
-    objectPosition: "",
-  },
-  {
-    name: "Ema",
-    image: EmaPhoto,
-    position: t("about.team.ema.position"),
-    description: t("about.team.ema.description"),
-    objectPosition: "object-[50%_70%] scale-150",
-  },
-];
+const { team } = Astro.props as { team: TeamMember[] };
+
+function portraitUrl(image: TeamMember["image"], width: number, aspectRatio: number) {
+  return urlFor(image).width(width).height(Math.round(width / aspectRatio)).fit("crop").auto("format").url();
+}
+
+function portraitSrcset(image: TeamMember["image"], widths: number[], aspectRatio: number) {
+  return widths.map((width) => `${portraitUrl(image, width, aspectRatio)} ${width}w`).join(", ");
+}
 ---
 
 <Layout seo={seo}>
@@ -152,62 +101,67 @@ const team = [
           <AboutUsUnderSeparator />
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 py-20">
-          <div class="pb-10 text-brand-blue space-y-4">
-            <h2 class="font-bold uppercase text-4xl md:text-6xl">
-              {t("about.team.title")}
-            </h2>
-          </div>
+        {team.length > 0 && (
+          <section class="max-w-7xl mx-auto px-4 py-20" aria-labelledby="team-title">
+            <div class="pb-10 text-brand-blue space-y-4">
+              <h2 id="team-title" class="font-bold uppercase text-4xl md:text-6xl">
+                {t("about.team.title")}
+              </h2>
+            </div>
 
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12"
-          >
-            {
-              team.map((member) => (
-                <div class="group ">
-                  <div class="bg-white p-2 shadow-news-card rounded-2xl overflow-hidden text-brand-blue">
-                    <div class="h-[250px] md:h-[350px] relative overflow-hidden">
-                      <Image
-                        src={member.image}
-                        alt=""
-                        class={`w-full h-full object-cover rounded-xl ${member.objectPosition}`}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+              {team.map((member) => (
+                <div class="bg-white p-2 shadow-news-card rounded-2xl overflow-hidden text-brand-blue">
+                  <div class="h-[250px] md:h-[350px] relative overflow-hidden">
+                    <picture>
+                      <source
+                        media="(min-width: 768px)"
+                        srcset={portraitSrcset(member.image, [320, 480, 640, 960], 1)}
+                        sizes="(min-width: 1280px) 368px, (min-width: 1024px) calc((100vw - 176px) / 3), calc((100vw - 96px) / 2)"
                       />
-                      <div class="absolute bg-linear-to-t from-black/40 to-transparent h-[25%] w-full bottom-0 rounded-xl" />
-                      <div class="absolute bottom-2 left-4 right-4">
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">
-                          {member.name}
-                        </h3>
-                      </div>
-                    </div>
-                    <div class="space-y-4 p-4">
-                      <p class="text-brand-red">{member.position}</p>
-
-                      <div class="">
-                        <p class="text-sm text-muted-foreground leading-relaxed mb-4">
-                          {member.description}
-                        </p>
-                      </div>
-                      {member.languages !== undefined && (
-                        <div class=" flex items-center gap-2 font-bold">
-                          <span class="text-xs">
-                            {t("about.cards.language")}:
-                          </span>
-                          <div class="flex gap-2 items-center">
-                            {member.languages.split(", ").map((idioma) => (
-                              <span class="bg-brand-light/70 px-2 py-1 rounded-md text-xs">
-                                {idioma}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                      <img
+                        src={portraitUrl(member.image, 720, 1.5)}
+                        srcset={portraitSrcset(member.image, [360, 540, 720, 1080], 1.5)}
+                        sizes="calc(100vw - 48px)"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover rounded-xl"
+                      />
+                    </picture>
+                    <div class="absolute bg-linear-to-t from-black/40 to-transparent h-[25%] w-full bottom-0 rounded-xl" />
+                    <div class="absolute bottom-2 left-4 right-4">
+                      <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                        {member.name}
+                      </h3>
                     </div>
                   </div>
+                  <div class="space-y-4 p-4">
+                    <p class="text-brand-red">{member.position}</p>
+
+                    <div>
+                      <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                        {member.description}
+                      </p>
+                    </div>
+                    {member.languages.length > 0 && (
+                      <div class="flex items-center gap-2 font-bold">
+                        <span class="text-xs">{t("about.cards.language")}:</span>
+                        <div class="flex flex-wrap gap-2 items-center">
+                          {member.languages.map((language) => (
+                            <span class="bg-brand-light/70 px-2 py-1 rounded-md text-xs">
+                              {language}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              ))
-            }
-          </div>
-        </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <!-- NUESTRA HISTORIA -->
         <div class="pb-20">

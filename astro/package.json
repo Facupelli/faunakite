@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:seo": "node --test scripts/news-catalog.test.mjs"
+    "test:seo": "node --test scripts/news-catalog.test.mjs",
+    "test:team": "node --test scripts/team-catalog.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.12",
