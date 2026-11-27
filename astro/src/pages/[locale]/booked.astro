@@ -6,6 +6,7 @@ import { useTranslations } from "../../i18n/utils";
 import { Image } from "astro:assets";
 import logo from "../../assets/logos/logo-blanco-03.png";
 import { BookingForm } from "../../components/booking/booking-form";
+import SunAndMountain from "../../components/svg/sun-and-mountain.astro";
 
 import { isLocale } from "../../i18n/routes.mjs";
 
@@ -26,20 +27,14 @@ const t = useTranslations(locale);
     <link rel="preconnect" href="https://challenges.cloudflare.com" />
   </Fragment>
 
-  <main class="bg-brand-blue min-h-dvh">
-    <div class="text-center py-10 space-y-2">
-      <h1 class="text-xl mb-0">{t("booked.title")}</h1>
-      <div class="flex justify-center">
-        <div
-          class="relative w-full max-w-[150px] aspect-[3.45/1] flex items-center justify-center"
-        >
-          <Image decoding="async" src={logo} alt="Logo FaunaKite white" />
+  <main class="flex min-h-dvh flex-col bg-brand-blue px-6 py-8 text-white sm:py-12">
+    <div class="mx-auto flex w-full max-w-[480px] flex-1 flex-col">
+      <Image class="mx-auto h-auto w-36" decoding="async" src={logo} alt="Fauna Kite" />
+      <BookingForm client:load lang={locale}>
+        <div slot="illustration" aria-hidden="true" class="mx-auto w-28 text-brand-red sm:w-36">
+          <SunAndMountain />
         </div>
-      </div>
-    </div>
-
-    <div class="pb-10 px-4">
-      <BookingForm client:load lang={locale} />
+      </BookingForm>
     </div>
   </main>
 </Layout>

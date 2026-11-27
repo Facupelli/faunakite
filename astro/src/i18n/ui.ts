@@ -1045,25 +1045,25 @@ export const ui = {
 
   // BOOKED PAGE
   "booked.title": { en: "Your Experience", es: "Tu Experiencia" },
-  "booked.subtitle": {
-    en: "REGISTRATION",
-    es: "REGISTRO",
+  "booked.welcome.greeting": {
+    en: "Heeey!",
+    es: "¡Buenaaas!",
   },
-  "booked.summary.1": {
-    en: "Heeey! We're so stoked to know we'll be in the water together soon!",
-    es: "Buenaaas! Qué alegría saber que pronto vamos a estar en el agua!",
+  "booked.welcome.title": {
+    en: "One step closer to the water!",
+    es: "¡Cada vez más cerca del agua!",
   },
-  "booked.summary.2": {
-    en: "This form helps us get to know you a bit better so we can give you an experience made just for you: your timing, the right equipment, the ideal instructor for your goals — everything personalized!",
-    es: "Este formulario nos ayuda a conocerte un poco más y poder brindarte una experiencia hecha a tu medida: con tus horarios, el equipamiento justo, el instructor ideal según tus objetivos para que tu aprendizaje sea personalizado!",
+  "booked.welcome.description": {
+    en: "We’d like to get to know you a little better so we can tailor the experience to you, with the right gear and instructor.",
+    es: "Queremos conocerte un poco más para preparar una experiencia a tu medida, con el equipo y el instructor adecuados para vos.",
   },
-  "booked.summary.3": {
-    en: "It will take you less than 2 minutes to complete.",
-    es: "Completarlo te va a llevar menos de 2 minutos",
+  "booked.welcome.duration": {
+    en: "It takes less than 2 minutes.",
+    es: "Te lleva menos de 2 minutos.",
   },
   "booked.start": {
-    en: "Start",
-    es: "Empezar",
+    en: "Let’s get started",
+    es: "Empecemos",
   },
   "booked.step": {
     en: "Step",
@@ -1082,12 +1082,46 @@ export const ui = {
     es: "Atrás",
   },
   "booked.button.submit": {
-    en: "Complete Reservation",
-    es: "Completar Reserva",
+    en: "Send my details",
+    es: "Enviar mis datos",
   },
   "booked.button.processing": {
-    en: "Processing...",
-    es: "Procesando...",
+    en: "Sending...",
+    es: "Enviando...",
+  },
+  "booked.field.optional": { en: "optional", es: "opcional" },
+  "booked.field.select": { en: "Select an option", es: "Elegí una opción" },
+  "booked.validation.name": {
+    en: "Enter your full name.",
+    es: "Ingresá tu nombre y apellido.",
+  },
+  "booked.validation.email": {
+    en: "Enter a valid email address.",
+    es: "Ingresá un correo electrónico válido.",
+  },
+  "booked.validation.province": {
+    en: "Enter your province or state.",
+    es: "Ingresá tu provincia o estado.",
+  },
+  "booked.validation.date": {
+    en: "Enter a valid date.",
+    es: "Ingresá una fecha válida.",
+  },
+  "booked.validation.time": {
+    en: "Enter a valid time.",
+    es: "Ingresá una hora válida.",
+  },
+  "booked.validation.arrivalDate": {
+    en: "Choose an arrival date after today.",
+    es: "Elegí una fecha de llegada posterior a hoy.",
+  },
+  "booked.validation.departureDate": {
+    en: "Choose a departure date after your arrival date.",
+    es: "Elegí una fecha de salida posterior a la de llegada.",
+  },
+  "booked.validation.courseMode": {
+    en: "Choose a lesson format.",
+    es: "Elegí una modalidad de clase.",
   },
 
   // Form Errors
@@ -1099,169 +1133,138 @@ export const ui = {
 
   // Section 1: Personal Data
   "booked.section1.title": {
-    en: "Personal Information",
-    es: "Información Personal",
-  },
-  "booked.section1.subtitle": {
-    en: "Please provide your basic information and contact details.",
-    es: "Por favor, proporciona tu información personal y contacto.",
+    en: "Tell us about yourself",
+    es: "Contanos sobre vos",
   },
   "booked.section1.field.customerName.label": {
-    en: "Full Name",
-    es: "Nombre Completo",
+    en: "Full name",
+    es: "Nombre y apellido",
+  },
+  "booked.section1.field.customerName.placeholder": {
+    en: "e.g. Alex Morgan",
+    es: "Ej.: Julia Pérez",
   },
   "booked.section1.field.birthDate.label": {
-    en: "Birthdate",
+    en: "Date of birth",
     es: "Fecha de nacimiento",
   },
   "booked.section1.field.gender.label": { en: "Gender", es: "Género" },
   "booked.section1.field.customerEmail.label": {
-    en: "Email Address",
+    en: "Email address",
     es: "Correo electrónico",
   },
+  "booked.section1.field.customerEmail.placeholder": {
+    en: "alex@example.com",
+    es: "julia@example.com",
+  },
   "booked.section1.field.province.label": {
-    en: "Province / State",
-    es: "Provincia",
+    en: "Province or state",
+    es: "Provincia o estado",
+  },
+  "booked.section1.field.province.placeholder": {
+    en: "e.g. Ontario",
+    es: "Ej.: San Juan",
   },
   "booked.section1.field.customerPhone.label": {
-    en: "Contact Phone",
-    es: "Teléfono de contacto",
+    en: "Phone number",
+    es: "Teléfono",
+  },
+  "booked.section1.field.customerPhone.placeholder": {
+    en: "e.g. +1 416 555 0102",
+    es: "Ej.: +54 9 264 555 0102",
   },
 
   // Section 2: Booking Details
-  "booked.section2.title": {
-    en: "Reservation Details",
-    es: "Detalles de la Reserva",
-  },
-  "booked.section2.subtitle": {
-    en: "When would you like to visit and what course are you interested in?",
-    es: "¿Cuándo quieres visitar y qué curso te interesa?",
+  "booked.section2.title": { en: "Your stay", es: "Tu estadía" },
+  "booked.section2.arrival": { en: "Arrival", es: "Llegada" },
+  "booked.section2.departure": { en: "Departure", es: "Salida" },
+  "booked.section2.field.date.label": { en: "Date", es: "Fecha" },
+  "booked.section2.field.time.label": {
+    en: "Approximate time",
+    es: "Hora aproximada",
   },
   "booked.section2.field.courseType.label": {
-    en: "Lesson Type",
-    es: "Tipo de Clase",
+    en: "Lesson type",
+    es: "Tipo de clase",
   },
   "booked.section2.field.courseType.placeholder": {
-    en: "Choose your lesson type",
-    es: "Seleccioná el tipo de clase",
+    en: "Choose a lesson type",
+    es: "Elegí un tipo de clase",
   },
   "booked.section2.field.courseMode.label": {
-    en: "Format",
-    es: "Modalidad",
+    en: "Lesson format",
+    es: "Modalidad de clase",
   },
   "booked.section2.field.courseMode.placeholder": {
-    en: "Select your lesson format",
-    es: "Seleccioná la modalidad de la clase",
+    en: "Choose a format",
+    es: "Elegí una modalidad",
   },
   "booked.section2.field.hoursReserved.label": {
-    en: "Number of hours booked",
-    es: "Cantidad de horas reservadas",
-  },
-  "booked.section2.field.arrivalDate.label": {
-    en: "Arrival Date",
-    es: "Día de Llegada",
-  },
-  "booked.section2.field.arrivalTime.label": {
-    en: "Approx. Arrival Time",
-    es: "Hora Aprox. Llegada",
-  },
-  "booked.section2.field.departureDate.label": {
-    en: "Departure Date",
-    es: "Fecha de Partida",
-  },
-  "booked.section2.field.departureTime.label": {
-    en: "Approx. Departure Time",
-    es: "Hora Aprox. Partida",
+    en: "Hours booked",
+    es: "Horas reservadas",
   },
 
   // Section 3: Sports Profile
   "booked.section3.title": {
-    en: "Sports Profile",
-    es: "Perfil Deportivo",
+    en: "Your sports profile",
+    es: "Tu perfil deportivo",
   },
-  "booked.section3.subtitle": {
-    en: "Help us understand your physical profile and experience level.",
-    es: "Ayudanos a entender tu perfil físico y nivel de experiencia.",
-  },
-  "booked.section3.field.weightKg.label": {
-    en: "Your weight (kg)",
-    es: "Tu peso (kg)",
-  },
-  "booked.section3.field.heightCm.label": {
-    en: "Your height (cm)",
-    es: "Tu altura (cm)",
-  },
+  "booked.section3.field.weightKg.label": { en: "Weight (kg)", es: "Peso (kg)" },
+  "booked.section3.field.heightCm.label": { en: "Height (cm)", es: "Altura (cm)" },
   "booked.section3.field.currentLevel.label": {
-    en: "Current Level",
-    es: "Nivel Actual",
-  },
-  "booked.section3.field.currentLevel.placeholder": {
-    en: "Select your level...",
-    es: "Selecciona tu nivel...",
+    en: "Current level",
+    es: "Nivel actual",
   },
 
   // Section 4: Detailed Skill Level
   "booked.section4.title": {
-    en: "What's Your Level? How Far Did You Get?",
-    es: "¿Cuál es tu nivel? ¿Hasta dónde aprendiste?",
-  },
-  "booked.section4.subtitle": {
-    en: "This helps us match you with the right instructor and group. Also Tell us about your objectives and any special requirements.",
-    es: "Esto nos ayuda a encontrar a tu instructor y grupo adecuados. También, cuéntanos sobre tus objetivos y cualquier requisito especial.",
+    en: "Your experience",
+    es: "Tu experiencia",
   },
   "booked.section4.field.detailedSkillLevel.label": {
-    en: "Choose the stage you reached in your learning",
-    es: "Seleccioná hasta dónde llegaste en tu aprendizaje",
+    en: "What stage have you reached?",
+    es: "¿Hasta dónde llegaste?",
+  },
+  "booked.section4.field.detailedSkillLevel.description": {
+    en: "This helps us find an instructor and group that match your level.",
+    es: "Así podemos encontrar un instructor y un grupo acordes a tu nivel.",
+  },
+  "booked.section4.field.detailedSkillLevel.clear": {
+    en: "Clear selection",
+    es: "Borrar selección",
   },
 
   // Section 5: Objectives and Preferences
-  "booked.section5.title": {
-    en: "GOALS & PREFERENCES",
-    es: "OBJETIVOS Y PREFERENCIAS",
-  },
-  "booked.section5.intro": {
-    en: "Tell us about your goals!",
-    es: "Contanos sobre tus objetivos!",
-  },
   "booked.section5.field.mainObjective.label": {
-    en: "Main Objective",
-    es: "Objetivo principal",
-  },
-  "booked.section5.field.mainObjective.placeholder": {
-    en: "E.g.: I want to ride independently / Improve my jumps / Learn transitions...",
-    es: "Ej: Quiero aprender a navegar de forma independiente / Perfeccionar mis saltos / Aprender a hacer transiciones...",
+    en: "What’s your main goal?",
+    es: "¿Cuál es tu objetivo principal?",
   },
   "booked.section5.field.additionalNotes.label": {
-    en: "Any preference or additional notes for your lessons? (kite size if you have your own equipment) / Do you have any previous injury or physical condition we should know about?",
-    es: "Alguna preferencia o nota adicional para tus clases? (medida de kite si tenés equipo propio) / Tenés alguna lesión previa o condición física limitante que quieras mencionar?",
+    en: "Anything else we should know?",
+    es: "¿Algo más que quieras contarnos?",
   },
-  "booked.section5.field.additionalNotes.placeholder": {
-    en: "E.g.: I prefer morning lessons / I have a right-shoulder injury / I'd like to practice in lighter winds...",
-    es: "Ej: Prefiero clases por la mañana / Tengo una lesión en el hombro derecho / Me gustaría practicar con vientos más suaves...",
+  "booked.section5.field.additionalNotes.description": {
+    en: "You can mention lesson preferences, your kite size if you have your own gear, or any injury or condition we should keep in mind.",
+    es: "Podés contarnos qué preferís para tus clases, la medida de tu kite si tenés equipo propio o si hay alguna lesión o condición física que debamos tener en cuenta.",
   },
 
   // Section 6: Referral
-  "booked.section6.title": { en: "Almost Done!", es: "¡Casi listo!" },
-  "booked.section6.subtitle": {
-    en: "Help us improve by letting us know hoy you found us",
-    es: "Ayúdanos a mejorar informandonos cómo nos encontraste",
-  },
-
+  "booked.section6.title": { en: "Let’s keep in touch", es: "Sigamos en contacto" },
   "booked.section6.field.referralSource.label": {
-    en: "How did you find us?",
-    es: "¿Cómo llegaste a nosotros?",
+    en: "How did you hear about us?",
+    es: "¿Cómo nos conociste?",
   },
-  "booked.section6.field.referralSourceOther.placeholder": {
-    en: 'If you chose "Other", specify here',
-    es: "Si elegiste 'Otro', especificá aquí",
+  "booked.section6.field.referralSourceOther.label": {
+    en: "Where did you hear about us?",
+    es: "¿Por dónde nos conociste?",
   },
   "booked.section6.field.newsLetterOptIn.label": {
-    en: "Subscribe to newsletter",
-    es: "Suscríbete a la newsletter",
+    en: "I’d like to get updates from Fauna",
+    es: "Quiero recibir novedades de Fauna",
   },
   "booked.section6.field.newsLetterOptIn.description": {
-    en: "Would you like us to invite you to our sports activities and cultural events — trips, courses, Kite Camps — and send you exclusive info, discounts and promotions?",
-    es: "¿Te gustaría que te invitemos a nuestras actividades deportivas y eventos culturales: Viajes, cursos, Kite Camps; y recibir información, descuentos y promociones exclusivos?",
+    en: "Get email updates about our courses, trips, Kite Camps, events and special offers.",
+    es: "Enterate por email de nuestros cursos, viajes, Kite Camps, eventos y promociones.",
   },
 
   // Form Footer
@@ -1274,23 +1277,26 @@ export const ui = {
   "booked.required": { en: "*", es: "*" },
 
   // BOOKED-SUCCESS PAGE
-  "booked-success.title": { en: "All Set!", es: "Todo listo!" },
+  "booked-success.title": { en: "All set!", es: "¡Todo listo!" },
   "booked-success.subtitle": {
-    en: "Your spot is confirmed. ",
-    es: "Tu lugar esta confirmado. ",
+    en: "Your spot is confirmed.",
+    es: "Tu lugar está confirmado.",
   },
-  "booked-success.infocards.wind.title": { en: "What's Next", es: "Qué sigue" },
-  "booked-success.infocards.wind.subtitle": {
-    en: "Pack your bag and check your email. You’ll find useful information about your booking and a QR code you’ll use to access your exclusive benefits and discounts on accommodations, restaurants, and more.",
-    es: "Prepará tu mochila y revisá tu correo electrónico. Vas a encontrar información úitil de tu reserva y un Código QR que vas a usar para acceder a tus beneficios y descuentos exclusivos en alojamientos, restaurantes y más.",
+  "booked-success.description": {
+    en: "Pack your bag and check your email. You’ll find your booking details and a QR code to unlock exclusive perks and discounts.",
+    es: "Prepará tu mochila y revisá tu correo. Ahí vas a encontrar los detalles de tu reserva y tu código QR para acceder a beneficios y descuentos exclusivos.",
   },
-  "booked-success.cta": {
-    en: "YOU CAN NOW CLOSE THIS TAB",
-    es: "YA PODÉS CERRAR ESTA PESTAÑA",
+  "booked-success.farewell": {
+    en: "See you on the water!",
+    es: "¡Nos vemos en el agua!",
+  },
+  "booked-success.close-note": {
+    en: "You can now close this tab.",
+    es: "Ya podés cerrar esta pestaña.",
   },
   "booked-success.footer.note": {
-    en: "Questions? Contact us at",
-    es: "Preguntas? Contáctanos en",
+    en: "Questions? Email us at",
+    es: "¿Tenés preguntas? Escribinos a",
   },
 
   // BOOKING NOT FOUND PAGE
@@ -1432,46 +1438,46 @@ export const enumTranslations = {
 
   // Skill Levels
   "skillLevel.beginner": {
-    en: "Beginner (No experience or first classes)",
-    es: "Principiante (Sin experiencia o primeras clases)",
+    en: "Beginner (new or taking my first lessons)",
+    es: "Principiante (sin experiencia o primeras clases)",
   },
   "skillLevel.intermediate": {
-    en: "Intermediate (Already navigating but want to improve)",
-    es: "Intermedio (Ya navegas pero querés mejorar)",
+    en: "Intermediate (I ride and want to improve)",
+    es: "Intermedio (ya navego y quiero mejorar)",
   },
   "skillLevel.advanced": {
-    en: "Advanced (Doing maneuvers and seeking perfection)",
-    es: "Avanzado (Hacés maniobras y buscás perfeccionamiento)",
+    en: "Advanced (I’m refining my maneuvers)",
+    es: "Avanzado (estoy perfeccionando mis maniobras)",
   },
 
   // Detailed Skill Levels
   "detailedSkillLevel.firstTime": {
-    en: "It would be my first time",
-    es: "Sería mi primera vez",
+    en: "This is my first time",
+    es: "Es mi primera vez",
   },
   "detailedSkillLevel.theoryAndSafety": {
-    en: "Theory and safety and first flights",
-    es: "Teoría y seguridad y primeros vuelos",
+    en: "Theory, safety and first kite flights",
+    es: "Teoría, seguridad y primeros vuelos",
   },
   "detailedSkillLevel.bodyDrags": {
-    en: "Body Drags (moving over water with just the kite)",
-    es: "Body Drags (desplazarme sobre el agua solo con el kite)",
+    en: "Body drag (moving without the board)",
+    es: "Body drag (me desplazo sin tabla)",
   },
   "detailedSkillLevel.waterStart": {
-    en: "Water Start: Trying to stand on the board",
-    es: "Water Start: Intentando pararme sobre la tabla",
+    en: "Water start (trying to get up on the board)",
+    es: "Water start (intento pararme en la tabla)",
   },
   "detailedSkillLevel.shortRides": {
-    en: "I get up and navigate a few meters in one or both directions",
-    es: "Me levanto y navego algunos metros hacia uno o ambos lados",
+    en: "I get up and ride a few meters",
+    es: "Me paro y navego unos metros",
   },
   "detailedSkillLevel.navigationWithDrift": {
-    en: "I navigate easily in both directions but sometimes drift",
-    es: "Navego con facilidad hacia ambos lados pero a veces derivo",
+    en: "I ride both ways but sometimes drift downwind",
+    es: "Navego a ambos lados, pero a veces derivo",
   },
   "detailedSkillLevel.upwindLearningTransitions": {
-    en: "Upwind easily and learning transitions",
-    es: "Upwind con facilidad y estoy aprendiendo transiciones",
+    en: "I ride upwind easily and I’m learning transitions",
+    es: "Ciño sin problema y estoy aprendiendo transiciones",
   },
   "detailedSkillLevel.transitions": {
     en: "I do transitions",
@@ -1479,7 +1485,7 @@ export const enumTranslations = {
   },
   "detailedSkillLevel.smallJumps": {
     en: "I do small jumps",
-    es: "Hago pequeños saltos",
+    es: "Hago saltos chicos",
   },
   "detailedSkillLevel.controlledJumpsAndManeuvers": {
     en: "I do controlled jumps and maneuvers in the air",
@@ -1488,19 +1494,19 @@ export const enumTranslations = {
 
   // Main Objective
   "mainObjective.learningToNavigate": {
-    en: "Learn to navigate",
+    en: "Learn to ride",
     es: "Aprender a navegar",
   },
   "mainObjective.beingIndependent": {
-    en: "Being independent",
-    es: "Ser independiente",
+    en: "Ride independently",
+    es: "Navegar por mi cuenta",
   },
   "mainObjective.improvingRiding": {
     en: "Improve my riding",
-    es: "Mejorar mi riding",
+    es: "Mejorar mi técnica de navegación",
   },
   "mainObjective.makeTransitions": {
-    en: "Make transitions",
+    en: "Do transitions",
     es: "Hacer transiciones",
   },
   "mainObjective.learnJump": {
@@ -1520,11 +1526,11 @@ export const enumTranslations = {
   "referralSource.instagram": { en: "Instagram", es: "Instagram" },
   "referralSource.google": { en: "Google", es: "Google" },
   "referralSource.recommendation": {
-    en: "Friend/Family recommendation",
-    es: "Recomendación de amigos/familia",
+    en: "A friend or family member told me",
+    es: "Por recomendación de alguien cercano",
   },
   "referralSource.cuesta_del_viento": {
-    en: "Los conocí en Cuesta del Viento",
+    en: "I met you at Cuesta del Viento",
     es: "Los conocí en Cuesta del Viento",
   },
   "referralSource.other": { en: "Other", es: "Otro" },

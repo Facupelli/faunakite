@@ -1,85 +1,62 @@
 ---
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import logo from "../../assets/logos/logo-blanco-03.png";
+import SunAndMountain from "../../components/svg/sun-and-mountain.astro";
+import { locales } from "../../i18n/routes.mjs";
 import { useTranslations } from "../../i18n/utils";
 import Layout from "../../layouts/Layout.astro";
-
-import { locales } from "../../i18n/routes.mjs";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
+const lang = Astro.params.locale;
 const t = useTranslations(lang);
+const contactEmail = "faunacomunidad@gmail.com";
 ---
 
 <Layout locale={lang} noindex>
-  <main class="bg-brand-blue min-h-dvh">
-    <div
-      class="min-h-screen bg-brand-blue flex items-center justify-center px-4 md:py-4 py-10"
-    >
-      <div class="w-full max-w-2xl">
-        <div class="flex justify-center mb-8">
-          <div class="relative">
-            <div
-              class="absolute inset-0 bg-white/20 rounded-full blur-xl animate-pulse"
-            >
-            </div>
+  <main class="flex min-h-dvh flex-col bg-brand-blue px-6 py-8 text-white sm:py-12">
+    <div class="mx-auto flex w-full max-w-[480px] flex-1 flex-col text-left">
+      <Image class="mx-auto h-auto w-36" decoding="async" src={logo} alt="Fauna Kite" />
 
-            <Icon name="check-circle" class="size-24" />
-          </div>
+      <div class="mt-8 flex flex-1 flex-col justify-center gap-6">
+        <div aria-hidden="true" class="mx-auto w-28 text-brand-red sm:w-36">
+          <SunAndMountain />
         </div>
 
-        {/* Main Content */}
-        <div class="text-center space-y-6 mb-12">
-          <h1
-            class="text-4xl md:text-6xl font-bold text-white text-balance uppercase"
-          >
-            {t("booked-success.title")}
-          </h1>
-
-          <p
-            class="text-xl md:text-2xl text-white/90 text-pretty max-w-xl mx-auto leading-relaxed"
-          >
-            {t("booked-success.subtitle")}
-          </p>
-        </div>
-
-        {/* Info Cards */}
-        <div class="grid max-w-md mx-auto gap-4 mb-12">
-          <div
-            class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border space-y-4 border-white/20"
-          >
-            <div class="flex justify-center gap-2 items-center">
-              <Icon name="wind" class="size-10" />
-              <h3 class="text-white font-semibold text-lg mb-2 uppercase">
-                {t("booked-success.infocards.wind.title")}
-              </h3>
-            </div>
-            <p class="text-white/80 leading-relaxed text-pretty">
-              {t("booked-success.infocards.wind.subtitle")}
+        <div class="space-y-4 text-pretty">
+          <div class="space-y-2">
+            <h1 class="font-salted text-5xl leading-none text-brand-light sm:text-6xl">
+              {t("booked-success.title")}
+            </h1>
+            <p class="text-[clamp(1.25rem,6vw,1.75rem)] leading-tight font-bold">
+              {t("booked-success.subtitle")}
             </p>
           </div>
+          <div class="max-w-[36ch] space-y-3 text-base text-muted-foreground">
+            <p>{t("booked-success.description")}</p>
+            <p class="font-medium text-white">{t("booked-success.farewell")}</p>
+          </div>
         </div>
+      </div>
 
-        {/* CTA */}
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <button class="uppercase font-bold border-t pt-4"
-            >{t("booked-success.cta")}</button
-          >
-        </div>
-
-        {/* Footer Note */}
-        <p class="text-center text-white/60 text-sm mt-12">
+      <footer class="mt-8 space-y-4 text-sm text-muted-foreground">
+        <p class="flex items-center gap-2 border-b border-white/15 pb-3">
+          <Icon name="check-circle" aria-hidden="true" class="size-4 shrink-0" />
+          {t("booked-success.close-note")}
+        </p>
+        <p>
           {t("booked-success.footer.note")}{" "}
           <a
-            href="mailto:info@faunakite.com"
-            class="text-white hover:underline"
+            href={`mailto:${contactEmail}`}
+            class="wrap-anywhere text-brand-light underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
           >
-            faunacomunidad@gmail.com
+            {contactEmail}
           </a>
         </p>
-      </div>
+      </footer>
     </div>
   </main>
 </Layout>
