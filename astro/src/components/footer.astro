@@ -24,10 +24,10 @@ const links = [
 
 interface Props {
   fill?: boolean;
-  showPattern?: boolean;
+  pattern?: "default" | "soft" | "none";
 }
 
-const { fill = false, showPattern = true } = Astro.props;
+const { fill = false, pattern = "default" } = Astro.props;
 
 const className = fill
   ? "relative z-10 text-brand-blue bg-celeste-3"
@@ -40,7 +40,8 @@ const className = fill
       "bg-brand-light",
       {
         "bg-[url('/cuesta-del-viento/white-wave-contrast-2.png')] bg-size-[42px_auto]":
-          showPattern,
+          pattern === "default",
+        "bg-soft-waves": pattern === "soft",
       },
     ]}
   >

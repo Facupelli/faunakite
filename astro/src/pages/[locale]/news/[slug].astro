@@ -26,7 +26,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { page } = post;
+const { page, ctaButton } = post;
+const ctaLinkClass = "font-semibold underline underline-offset-4 hover:text-brand-orange";
 const lang = page.locale;
 const t = useTranslations(lang);
 const morePosts = await getLatestNews(lang, post._id);
@@ -79,9 +80,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
 
   <main>
     <div class="text-brand-blue">
-      <div
-        class="relative bg-brand-light min-h-dvh bg-[url('/cuesta-del-viento/white-wave-contrast-2.png')] bg-size-[42px_auto]"
-      >
+      <div class="bg-soft-waves relative bg-brand-light min-h-dvh">
         <div class="max-w-7xl mx-auto pb-20 pt-28 md:pt-40 px-4">
           <div class="flex flex-col md:flex-row gap-y-20">
             <article class="md:basis-[75%] md:max-w-prose md:mx-auto">
@@ -94,15 +93,15 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
               {post.summary && <p class="py-4">{post.summary}</p>}
 
               {
-                post.ctaButton?.url != undefined && (
+                ctaButton && (
                   <div>
                     <a
-                      href={post.ctaButton.url}
+                      href={ctaButton.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="bg-brand-red px-4 py-2 rounded-3xl text-white text-sm font-semibold"
+                      class={ctaLinkClass}
                     >
-                      {post.ctaButton?.text}
+                      {ctaButton.text}
                     </a>
                   </div>
                 )
@@ -158,20 +157,22 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
                 }
               </div>
 
-              <div class="text-justify">
-                <PortableText value={post.body} />
-              </div>
+              {post.body && (
+                <div class="text-left">
+                  <PortableText value={post.body} />
+                </div>
+              )}
 
               {
-                post.ctaButton?.url != undefined && (
+                ctaButton && (
                   <div class="pt-4">
                     <a
-                      href={post.ctaButton.url}
+                      href={ctaButton.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="bg-brand-blue px-4 py-2 rounded-3xl text-white text-sm font-semibold"
+                      class={ctaLinkClass}
                     >
-                      {post.ctaButton?.text}
+                      {ctaButton.text}
                     </a>
                   </div>
                 )
@@ -232,5 +233,5 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
     </div>
   </main>
 
-  <Footer />
+  <Footer pattern="soft" />
 </Layout>

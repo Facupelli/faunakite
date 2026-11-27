@@ -25,7 +25,7 @@ export interface News {
   title: string;
   slug: string;
   summary?: string;
-  body: PortableTextBlock[];
+  body?: PortableTextBlock[];
   images?: NewsDocument["images"];
   epigraph?: string;
   ctaButton?: { text: string; url: string };
@@ -55,9 +55,9 @@ export function buildNewsCatalog(documents: NewsDocument[], warn: (message: stri
       const slug = localized(doc.slug, locale)?.current;
       const body = localized(doc.body, locale);
       const hasBody = hasText(body);
-      if (!title || !slug || !isArticleSlug(slug) || !hasBody) {
+      if (!title || !slug || !isArticleSlug(slug)) {
         if (title || slug || hasBody) {
-          const missing = [!title && "title", (!slug || !isArticleSlug(slug)) && "valid slug", !hasBody && "body"].filter(Boolean);
+          const missing = [!title && "title", (!slug || !isArticleSlug(slug)) && "valid slug"].filter(Boolean);
           warn(`[news] Skipping ${doc._id} (${locale}): needs ${missing.join(", ")}`);
         }
         continue;
@@ -76,7 +76,7 @@ export function buildNewsCatalog(documents: NewsDocument[], warn: (message: stri
         _createdAt: doc._createdAt,
         title,
         slug,
-        body,
+        body: hasBody ? body : undefined,
         summary: localized(doc.summary, locale)?.trim() || undefined,
         epigraph: localized(doc.epigraph, locale)?.trim() || undefined,
         images: doc.images?.length ? doc.images : undefined,
@@ -90,7 +90,7 @@ export function buildNewsCatalog(documents: NewsDocument[], warn: (message: stri
 
 export function newsDescription({ summary, body }: Pick<News, "summary" | "body">) {
   const normalize = (text: string) => text.replace(/\s+/g, " ").trim();
-  const text = normalize(summary ?? "") || normalize(body
+  const text = normalize(summary ?? "") || normalize((body ?? [])
     .filter((block) => block?._type === "block")
     .map((block) => block.children?.map((span) => span?._type === "span" ? span.text : "").join(""))
     .join(" "));

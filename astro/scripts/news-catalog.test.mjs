@@ -35,17 +35,31 @@ test("uses normalized localized text for article descriptions and shortens long 
   assert.equal(excerpt, `${"Kitesurf in Cuesta del Viento ".repeat(5)}Kitesurf…`);
 });
 
-test("skips incomplete locales before limiting listings and never pairs them", () => {
-  const warnings = [];
+test("lists and pairs articles with missing or blank bodies", () => {
+  const noBody = { ...article("missing", "ausente", "missing"), body: undefined };
   const blank = { ...article("blank", "vacio", "empty"), body: localized(body("Texto"), body("  ")) };
-  const noBody = { ...article("missing", "ausente", "missing"), body: localized(body("Texto")) };
+  const catalog = buildNewsCatalog([noBody, blank], assert.fail);
+
+  assert.deepEqual(selectLatestNews(catalog.en).map((post) => post._id), ["missing", "blank"]);
+  assert.deepEqual(catalog.es[0].page.translations, { es: "/es/news/ausente/", en: "/en/news/missing/" });
+  assert.deepEqual(catalog.en[1].page.translations, { es: "/es/news/vacio/", en: "/en/news/empty/" });
+  assert.equal(catalog.es[0].body, undefined);
+  assert.equal(catalog.en[0].body, undefined);
+  assert.equal(catalog.en[1].body, undefined);
+  assert.deepEqual(catalog.es[1].body, body("Texto"));
+  assert.equal(newsDescription(catalog.es[0]), "Resumen");
+  assert.equal(newsDescription(catalog.en[0]), "");
+});
+
+test("skips locales without a title or valid slug before limiting listings and never pairs them", () => {
+  const warnings = [];
   const badSlug = article("bad-path", "valido", "not/a/segment");
   const noTitle = { ...article("untitled", "titulo", "untitled"), title: localized("Título", "   ") };
   const full = [1, 2, 3, 4].map((n) => article(`news${n}`, `noticia-${n}`, `news-${n}`));
-  const catalog = buildNewsCatalog([blank, noBody, badSlug, noTitle, ...full], (line) => warnings.push(line));
-  assert.equal(warnings.length, 4);
+  const catalog = buildNewsCatalog([badSlug, noTitle, ...full], (line) => warnings.push(line));
+  assert.equal(warnings.length, 2);
   assert.deepEqual(catalog.en.map((post) => post._id), ["news1", "news2", "news3", "news4"]);
-  for (const post of catalog.es.slice(0, 4)) assert.equal(post.page.translations.en, undefined);
+  for (const post of catalog.es.slice(0, 2)) assert.equal(post.page.translations.en, undefined);
   assert.deepEqual(selectLatestNews(catalog.en).map((post) => post._id), ["news1", "news2", "news3"]);
   assert.deepEqual(selectLatestNews(catalog.en, "news1").map((post) => post._id), ["news2", "news3", "news4"]);
 });

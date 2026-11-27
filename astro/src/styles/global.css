@@ -63,6 +63,14 @@
   --font-salted: "Salted", cursive, ui-serif;
 }
 
+@utility bg-soft-waves {
+  --wave-tint: color-mix(in srgb, var(--color-brand-light) 50%, transparent);
+  background-image:
+    linear-gradient(var(--wave-tint), var(--wave-tint)),
+    url("/cuesta-del-viento/white-wave-contrast-2.png");
+  background-size: 100% 100%, 42px auto;
+}
+
 @media (forced-colors: none) {
   input[data-booking-picker]::-webkit-calendar-picker-indicator {
     inline-size: 1rem;
