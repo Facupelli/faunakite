@@ -1,7 +1,6 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
-  readonly SITE_URL: string;
   readonly GOOGLE_SERVICE_ACCOUNT_EMAIL: string;
   readonly GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: string;
   readonly GOOGLE_SHEETS_SPREADSHEET_ID: string;

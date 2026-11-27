@@ -10,15 +10,14 @@ import Seo from "../components/seo.astro";
 import headerImage from '../assets/headers/header-4.webp';
 import { Image } from "astro:assets";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
-}
+import { marketingIdentity, type MarketingPage } from "../i18n/routes.mjs";
 
 interface Props {
-  title?: string;
+  service: Extract<MarketingPage, `services/${string}`>;
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
+const page = marketingIdentity(lang, Astro.props.service);
 const t = useTranslations(lang);
 
 ---
@@ -29,7 +28,7 @@ const t = useTranslations(lang);
       name="description"
       content="Clases y cursos de kitesurf y wingfoil en Cuesta del Viento. Cursos iniciales, intensivos, clases avanzadas, rental, kite camps y viajes. Aprendé con seguridad, buena energía y sé parte de la comunidad FAUNA."
     />
-    <Seo />
+    <Seo page={page} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
     <meta property="og:title" content="Clases y Cursos de Kitesurf | FAUNA Kite" />
@@ -37,7 +36,7 @@ const t = useTranslations(lang);
       property="og:description"
       content="Clases y cursos de kitesurf y wingfoil en Cuesta del Viento. Aprendé con los mejores instructores y viví la experiencia FAUNA."
     />
-    <meta property="og:url" content={`https://faunakite.com/${Astro.params.locale}/services/clases`} />
+    <meta property="og:url" content={new URL(page.path, Astro.site).href} />
     <meta
       property="og:image"
       content="https://faunakite.com/og/fauna-services.jpg"
@@ -114,7 +113,7 @@ const t = useTranslations(lang);
   </Fragment>
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main class="min-h-dvh bg-brand-light">

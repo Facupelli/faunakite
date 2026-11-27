@@ -1,25 +1,27 @@
 ---
 import { useTranslations } from "../i18n/utils";
 
+import { marketingPath } from "../i18n/routes.mjs";
+
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const navLinks = [
   {
     name: t("services.nav.courses"),
-    href: `/${lang}/services/clases`,
+    href: marketingPath(lang, "services/clases"),
   },
   {
     name: t("services.nav.rental"),
-    href: `/${lang}/services/rental`,
+    href: marketingPath(lang, "services/rental"),
   },
   {
     name: t("services.nav.kitecamps"),
-    href: `/${lang}/services/kitecamps`,
+    href: marketingPath(lang, "services/kitecamps"),
   },
   {
     name: t("services.nav.kitetrips"),
-    href: `/${lang}/services/kitetrips`,
+    href: marketingPath(lang, "services/kitetrips"),
   },
 ];
 

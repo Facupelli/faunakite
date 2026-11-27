@@ -1,50 +1,18 @@
 ---
-export interface Props {
-  siteUrl?: string;
+import { locales, type PageIdentity } from "../i18n/routes.mjs";
+
+interface Props {
+  page: PageIdentity;
 }
 
-const { siteUrl = "https://faunakite.com" } = Astro.props;
-
-// Normalize URL (remove trailing slash for consistency)
-const site = siteUrl.replace(/\/$/, "");
-
-const pathname = Astro.url.pathname;
-
-// Matches /en or /es. If no match, it is the root "/", which we treat as "es".
-const localeMatch = pathname.match(/^\/(en|es)(?:\/|$)/);
-const currentLocale = localeMatch ? localeMatch[1] : "es";
-
-// Remove the locale prefix to get the "base" path (e.g., /es/services -> /services)
-let cleanPath = pathname.replace(/^\/(en|es)/, "");
-// If cleanPath is empty, it means we are at the root of a locale
-if (cleanPath === "") cleanPath = "/";
-
-// 3. Check if we are on the Homepage
-const isHomePage = cleanPath === "/";
-
-// 4. Generate URLs
-let canonicalUrl = "";
-let hreflangEs = "";
-let hreflangEn = "";
-
-if (isHomePage) {
-  // HOMEPAGE LOGIC
-  // If current page is Spanish (either "/" or "/es"), canonical is Root "/"
-  // If current page is English ("/en"), canonical is "/en"
-  canonicalUrl = currentLocale === "es" ? site : `${site}/en`;
-
-  hreflangEs = site;
-  hreflangEn = `${site}/en`;
-} else {
-  // SUBPAGE LOGIC
-
-  canonicalUrl = `${site}${pathname}`;
-  hreflangEs = `${site}/es${cleanPath}`;
-  hreflangEn = `${site}/en${cleanPath}`;
-}
+const { page } = Astro.props;
+const url = (path: string) => new URL(path, Astro.site).href;
+const hasTranslation = locales.some((locale) => locale !== page.locale && page.translations[locale]);
 ---
 
-<link rel="canonical" href={canonicalUrl} />
-<link rel="alternate" hreflang="es" href={hreflangEs} />
-<link rel="alternate" hreflang="en" href={hreflangEn} />
-<link rel="alternate" hreflang="x-default" href={hreflangEs} />
+<link rel="canonical" href={url(page.path)} />
+{hasTranslation && locales.map((locale) => {
+  const path = page.translations[locale];
+  return path && <link rel="alternate" hreflang={locale} href={url(path)} />;
+})}
+{page.fallback && <link rel="alternate" hreflang="x-default" href={url(page.fallback)} />}

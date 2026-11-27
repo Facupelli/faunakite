@@ -3,19 +3,22 @@ import HomePage from "../components/home-page.astro";
 import Seo from "../components/seo.astro";
 import { useTranslations } from "../i18n/utils";
 
+import { marketingIdentity } from "../i18n/routes.mjs";
+
 const locale = "es";
+const page = marketingIdentity(locale, "home");
 const t = useTranslations(locale);
 ---
 
-<HomePage locale={locale}>
+<HomePage page={page}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta name="description" content={t("meta.description")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
     <meta property="og:title" content={t("og.title")} />
     <meta property="og:description" content={t("og.description")} />
-    <meta property="og:url" content="https://faunakite.com/" />
+    <meta property="og:url" content={new URL(page.path, Astro.site).href} />
     <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
     <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image" />

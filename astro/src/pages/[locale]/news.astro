@@ -10,11 +10,14 @@ import { urlFor } from "../../modules/news/image.utils";
 import { Image } from "astro:assets";
 import headerImage from "../../assets/hero/hero-desktop.webp";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
+const page = marketingIdentity(lang, "news");
 const posts: News[] = await getNews(lang);
 
 function getOptimizedImageUrl(
@@ -37,7 +40,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
 
 <Layout title="Noticias | Fauna Kite " locale={Astro.params.locale}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta
       name="description"
       content="Últimas noticias de FAUNA Kite. Eventos, competencias, y todo el mundo del kitesurf en Cuesta del Viento y Argentina."
@@ -51,7 +54,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
     />
     <meta
       property="og:url"
-      content={`https://faunakite.com/${Astro.params.locale}/news`}
+      content={new URL(page.path, Astro.site).href}
     />
     <meta
       property="og:image"
@@ -69,7 +72,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
     />
   </Fragment>
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main class="min-h-dvh bg-brand-light">
@@ -110,7 +113,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
             {
               posts.map((post) => (
                 <a
-                  href={`/${lang}/news/${post.slug.current}`}
+                  href={post.page.path}
                   class="block bg-white shadow-news-card p-4 rounded-2xl cursor-pointer hover:scale-[1.005] will-change-transform scale-100 active:scale-100 transition-all duration-150"
                 >
                   <article class="flex items-center justify-between ">
@@ -119,7 +122,7 @@ function getImageSrcSet(image: any, sizes: number[]) {
                         {post.title}
                       </h2>
                       <p class="text-[13px] text-brand-blue/90">
-                        {formatDate(post._createdAt)}
+                        {formatDate(post._createdAt, lang)}
                       </p>
                       <p class="mt-1 text-brand-blue line-clamp-2 md:line-clamp-3">
                         {post.summary}

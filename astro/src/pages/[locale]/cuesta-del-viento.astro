@@ -26,8 +26,10 @@ import Spot15Photo from "../../assets/the-spot/spot-15.webp";
 import { KitetripsCarousel } from "../../components/spot/spot-carousel";
 import AmericaMapPhoto from "../../assets/the-spot/america-map.webp";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { locales, marketingIdentity, marketingPath } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
 }
 
 const verticalImages = [
@@ -117,6 +119,8 @@ const optimizedVertical = await Promise.all(
 );
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
+const page = marketingIdentity(lang, "cuesta-del-viento");
+const benefitsPath = marketingPath(lang, "benefits");
 const t = useTranslations(lang);
 
 const cuestaData = [
@@ -179,7 +183,7 @@ const moreThanKiteItems = [
 
 <Layout title="Cuesta del Viento | Fauna Kite " locale={Astro.params.locale}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta name="description" content={t("the-spot.meta.description")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
@@ -187,7 +191,7 @@ const moreThanKiteItems = [
     <meta property="og:description" content={t("the-spot.meta.description")} />
     <meta
       property="og:url"
-      content={`https://faunakite.com/${Astro.params.locale}/cuesta-del-viento`}
+      content={new URL(page.path, Astro.site).href}
     />
     <meta
       property="og:image"
@@ -203,7 +207,7 @@ const moreThanKiteItems = [
   </Fragment>
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main class="min-h-dvh bg-brand-light">
@@ -287,7 +291,7 @@ const moreThanKiteItems = [
 
                   <a
                     class="bg-brand-blue shadow-news-card px-8 py-4 text-sm font-bold text-white rounded-3xl"
-                    href={`/${lang}/benefits`}
+                    href={benefitsPath}
                   >
                     {t("the-spot.more-than-kite.cta")}
                   </a>
@@ -445,7 +449,7 @@ const moreThanKiteItems = [
 
                   <a
                     class="border-2 border-brand-red text-center text-brand-red bg-transparent shadow-news-card hover:bg-white hover:text-brand-red hover:border-brand-red transition-colors duration-200 cursor-pointer text-base px-6 py-2 font-bold rounded-3xl"
-                    href={`/${lang}/benefits`}
+                    href={benefitsPath}
                   >
                     {t("the-spot.more-than-kite.cta")}
                   </a>
@@ -478,7 +482,7 @@ const moreThanKiteItems = [
                 <!-- <div class="pt-10 flex justify-center max-w-7xl mx-auto">
             <a
               class="bg-brand-red hover:bg-white hover:text-brand-red border hover:border-brand-red transition-colors duration-200 cursor-pointer text-white text-base px-6 py-2 font-bold rounded-2xl"
-              href={`/${lang}/benefits`}
+              href={benefitsPath}
             >
               {t("the-spot.more-than-kite.cta")}
             </a>

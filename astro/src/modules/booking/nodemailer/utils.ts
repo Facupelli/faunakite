@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { useTranslations } from "../../../i18n/utils";
 
-const SITE_URL = import.meta.env.SITE_URL;
+import { marketingPath, site } from "../../../i18n/routes.mjs";
 
 const GOOGLE_APP_PASSWORD = process.env.GOOGLE_APP_PASSWORD;
 
@@ -89,7 +89,7 @@ export function getBookingEmailTemplate(locale: "es" | "en") {
                     <!-- Header with Logo -->
                     <tr>
                         <td style="background-color: #051d26; padding: 30px 40px; text-align: center;">
-                            <img src="${SITE_URL}/logos/logo-blanco-horizontal.png" alt="Fauna Kite Logo" style="max-width: 200px; height: auto; display: block; margin: 0 auto;" />
+                            <img src="${site}/logos/logo-blanco-horizontal.png" alt="Fauna Kite Logo" style="max-width: 200px; height: auto; display: block; margin: 0 auto;" />
                         </td>
                     </tr>
                     
@@ -137,7 +137,7 @@ export function getBookingEmailTemplate(locale: "es" | "en") {
                     <!-- CTA Button -->
                     <tr>
                         <td style="padding: 20px 20px 30px 20px; text-align: center;">
-                            <a href="${SITE_URL}/es/benefits" target="_blank" style="display: inline-block; padding: 16px 40px; background-color: #d7f9f9; color: #051d26; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0, 0.2);">
+                            <a href="${site}${marketingPath(locale, "benefits")}" target="_blank" style="display: inline-block; padding: 16px 40px; background-color: #d7f9f9; color: #051d26; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0, 0.2);">
                                ${t("email.booking.cta.benefits")}
                             </a>
                         </td>

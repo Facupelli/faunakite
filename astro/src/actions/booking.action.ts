@@ -24,7 +24,7 @@ import { notifyDeveloper, notifyDeveloperSafe } from "../error-notification";
 import { reservationSchema } from "../components/booking/booking-form.schema";
 import { logCanonicalLine, type BookingContext } from "./booking.action.types";
 
-const SITE_URL = import.meta.env.SITE_URL;
+import { site } from "../i18n/routes.mjs";
 
 // TODO: make idempotent
 export const book = {
@@ -186,7 +186,7 @@ export const book = {
       // ═══════════════════════════════════════════════════════════════════
       try {
         const qrBuffer = await createUrlQr(
-          `${SITE_URL}/es/verify/${bookingResult.bookingId}`,
+          `${site}/es/verify/${bookingResult.bookingId}`,
         );
 
         bookingContext.steps.qr_generation = {

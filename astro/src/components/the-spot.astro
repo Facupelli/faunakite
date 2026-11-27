@@ -4,6 +4,7 @@ import theSpotPhoto from "../assets/the-spot-photo.svg";
 import SunAndMountain from "./svg/sun-and-mountain.astro";
 import { useTranslations } from "../i18n/utils";
 import TheSpotTopSeparator from "./svg/the-spot-top-separator.astro";
+import { marketingPath } from "../i18n/routes.mjs";
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
@@ -45,21 +46,21 @@ const t = useTranslations(lang);
 
           <div class="flex flex-col gap-3 items-start justify-center">
             <a
-              href={`/${lang}/cuesta-del-viento`}
+              href={marketingPath(lang, "cuesta-del-viento")}
               class="bg-white font-bold px-6 py-2 text-brand-red rounded-4xl hover:bg-brand-blue hover:text-white transition-colors duration-200"
             >
               {t("the-spot.button.discover")}
             </a>
 
             <a
-              href={`/${lang}/benefits`}
+              href={marketingPath(lang, "benefits")}
               class="bg-white font-bold px-6 py-2 text-brand-red rounded-4xl hover:bg-brand-blue hover:text-white transition-colors duration-200"
             >
               {t("the-spot.button.benefits")}
             </a>
 
             <a
-              href={`/${lang}/cuesta-del-viento`}
+              href={marketingPath(lang, "cuesta-del-viento")}
               class="bg-white font-bold px-6 py-2 text-brand-red rounded-4xl hover:bg-brand-blue hover:text-white transition-colors duration-200"
             >
               {t("the-spot.button.how-to-get")}

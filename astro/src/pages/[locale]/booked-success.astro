@@ -3,15 +3,17 @@ import { Icon } from "astro-icon/components";
 import { useTranslations } from "../../i18n/utils";
 import Layout from "../../layouts/Layout.astro";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { locales } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 ---
 
-<Layout>
+<Layout locale={lang} noindex>
   <main class="bg-brand-blue min-h-dvh">
     <div
       class="min-h-screen bg-brand-blue flex items-center justify-center px-4 md:py-4 py-10"

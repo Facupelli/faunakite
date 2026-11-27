@@ -12,7 +12,14 @@ import Testimonials from "../components/testimonials.astro";
 import HeroImage from "../components/heros/hero-image.astro";
 import { useTranslations } from "../i18n/utils";
 
-const { locale } = Astro.props;
+import type { PageIdentity } from "../i18n/routes.mjs";
+
+interface Props {
+  page: PageIdentity;
+}
+
+const { page } = Astro.props;
+const { locale } = page;
 const t = useTranslations(locale);
 ---
 
@@ -20,7 +27,7 @@ const t = useTranslations(locale);
   <slot name="head" slot="head" />
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main>

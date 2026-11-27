@@ -1,12 +1,10 @@
 ---
 import { getBookingEmailTemplate } from "../../modules/booking/nodemailer/utils";
 
-if (import.meta.env.PROD) {
-  return new Response("Not Found", { status: 404 });
-}
+import { locales } from "../../i18n/routes.mjs";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+export function getStaticPaths() {
+  return import.meta.env.DEV ? locales.map((locale) => ({ params: { locale } })) : [];
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
@@ -15,8 +13,9 @@ const emailHTML = getBookingEmailTemplate(lang);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
+    <meta name="robots" content="noindex" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Preview - Fauna Kite</title>

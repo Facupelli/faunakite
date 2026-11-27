@@ -138,7 +138,7 @@ export function BookingForm({ lang }: { lang: "es" | "en" }) {
       const result = await response.json();
 
       form.reset();
-      await navigate(`/${lang}/booked-success`);
+      await navigate(`/${lang}/booked-success/`);
 
       return result;
     } catch (error) {

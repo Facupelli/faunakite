@@ -8,6 +8,8 @@ import { useTranslations } from "../i18n/utils";
 import ServicesBackground from "./svg/services-background.astro";
 import { Icon } from "astro-icon/components";
 
+import { marketingPath } from "../i18n/routes.mjs";
+
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
@@ -17,28 +19,28 @@ const services = [
     summary: t("services.courses.summary"),
     image: cursos,
     icon: "courses",
-    link: `/${lang}/services/clases`,
+    link: marketingPath(lang, "services/clases"),
   },
   {
     title: t("services.kitecamps.title"),
     summary: t("services.kitecamps.summary"),
     image: kiteCamp,
     icon: "kitecamps",
-    link: `/${lang}/services/kitecamps`,
+    link: marketingPath(lang, "services/kitecamps"),
   },
   {
     title: t("services.rental.title"),
     summary: t("services.rental.summary"),
     image: rental,
     icon: "rental",
-    link: `/${lang}/services/rental`,
+    link: marketingPath(lang, "services/rental"),
   },
   {
     title: t("services.tours.title"),
     summary: t("services.tours.summary"),
     image: travels,
     icon: "travel",
-    link: `/${lang}/services/kitetrips`,
+    link: marketingPath(lang, "services/kitetrips"),
   },
 ];
 ---
@@ -97,7 +99,7 @@ const services = [
 
     <div class="flex justify-center py-10">
       <a
-        href={`/${lang}/services/clases`}
+        href={marketingPath(lang, "services/clases")}
         class="px-6 py-2 lg:bg-brand-blue lg:text-white text-brand-blue bg-white font-bold rounded-4xl hover:bg-brand-red transition-colors duration-150"
       >
         {t("services.button")}

@@ -5,7 +5,6 @@ export const languages = {
 
 export const defaultLang = "es";
 
-// New structure: key-first approach
 export const ui = {
   "nav.services": { en: "What We Offer", es: "Qué Ofrecemos" },
   "nav.about": { en: "About Us", es: "Nosotros" },

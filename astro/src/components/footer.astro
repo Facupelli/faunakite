@@ -4,17 +4,18 @@ import { Icon } from "astro-icon/components";
 import { useTranslations } from "../i18n/utils";
 import logo from "../assets/logos/logo-blanco-03.png";
 import FooterTopSeparator from "./svg/footer-top-separator.astro";
+import { marketingPath } from "../i18n/routes.mjs";
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
 const t = useTranslations(lang);
 
 const links = [
-  { name: t("footer.navigation.courses"), href: "services/clases" },
-  { name: t("footer.navigation.rental"), href: "services/rental" },
-  { name: t("footer.navigation.kitecamps"), href: "services/kitecamps" },
-  { name: t("footer.navigation.cuesta-del-viento"), href: "cuesta-del-viento" },
-  { name: t("footer.navigation.benefits"), href: "benefits" },
-  { name: t("footer.navigation.news"), href: "news" },
+  { name: t("footer.navigation.courses"), href: marketingPath(lang, "services/clases") },
+  { name: t("footer.navigation.rental"), href: marketingPath(lang, "services/rental") },
+  { name: t("footer.navigation.kitecamps"), href: marketingPath(lang, "services/kitecamps") },
+  { name: t("footer.navigation.cuesta-del-viento"), href: marketingPath(lang, "cuesta-del-viento") },
+  { name: t("footer.navigation.benefits"), href: marketingPath(lang, "benefits") },
+  { name: t("footer.navigation.news"), href: marketingPath(lang, "news") },
   {
     name: t("footer.navigation.store"),
     href: "https://faunakite.mitiendanube.com/",
@@ -53,7 +54,7 @@ const className = fill
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Section */}
           <div class="space-y-4">
-            <a href="/">
+            <a href={marketingPath(lang, "home")}>
               <div class="relative w-full max-w-[100px] aspect-[3.45/1]">
                 <Image decoding="async" src={logo} alt="Logo FaunaKite white" />
               </div>
@@ -109,7 +110,7 @@ const className = fill
                   return (
                     <li>
                       <a
-                        href={`/${lang}/${link.href}`}
+                        href={link.href}
                         class="text-white/80  transition-colors text-sm"
                       >
                         {link.name}

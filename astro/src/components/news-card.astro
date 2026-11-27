@@ -3,14 +3,13 @@ import type { News } from "../modules/news/utils";
 import { urlFor } from "../modules/news/image.utils";
 import { formatDate } from "../modules/news/date.utils";
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
-
 interface Props {
   post: News;
   aside?: boolean;
 }
 
 const { post, aside } = Astro.props;
+const { locale, path } = post.page;
 
 const titleClass = aside
   ? "pt-2 text-xl font-bold line-clamp-2"
@@ -38,11 +37,11 @@ const articleClass = aside ? "bg-white" : "bg-white";
   }
   <div class="p-4">
     <p class="text-sm text-gray-600">
-      {formatDate(post._createdAt)}
+      {formatDate(post._createdAt, locale)}
     </p>
 
     <h3 class={titleClass}>
-      <a href={`/post/${post.slug.current}`}>
+      <a href={path}>
         {post.title}
       </a>
     </h3>
@@ -53,7 +52,7 @@ const articleClass = aside ? "bg-white" : "bg-white";
     <div class="pt-4">
       <a
         class="text-brand-red hover:underline"
-        href={`/${lang}/news/${post.slug.current}`}>Ver más</a
+        href={path}>{locale === "es" ? "Ver más" : "Read more"}</a
       >
     </div>
   </div>

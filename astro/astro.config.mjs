@@ -6,6 +6,7 @@ import { loadEnv } from "vite";
 import icon from "astro-icon";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { isIndexablePath, site } from "./src/i18n/routes.mjs";
 
 import cloudflare from "@astrojs/cloudflare";
 
@@ -17,14 +18,10 @@ const { SANITY_STUDIO_PROJECT_ID, SANITY_STUDIO_DATASET } = loadEnv(
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://faunakite.com",
+  site,
 
   env: {
     schema: {
-      SITE_URL: envField.string({
-        context: "client",
-        access: "public",
-      }),
       GOOGLE_SERVICE_ACCOUNT_EMAIL: envField.string({
         context: "server",
         access: "secret",
@@ -84,14 +81,6 @@ export default defineConfig({
     },
   },
 
-  i18n: {
-    locales: ["en", "es"],
-    defaultLocale: "es",
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
-
   integrations: [
     sanity({
       projectId: SANITY_STUDIO_PROJECT_ID,
@@ -101,13 +90,7 @@ export default defineConfig({
     icon(),
     react(),
     sitemap({
-      i18n: {
-        defaultLocale: "es",
-        locales: {
-          en: "en-US",
-          es: "es-ES",
-        },
-      },
+      filter: (url) => isIndexablePath(new URL(url).pathname),
     }),
   ],
 

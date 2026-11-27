@@ -21,11 +21,14 @@ import MikaelPhoto from "../../assets/about-us/team/mikael.webp";
 import EmaPhoto from "../../assets/about-us/team/emaa.webp";
 import PiliPhoto from "../../assets/about-us/team/pili.webp";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
+const page = marketingIdentity(lang, "about-us");
 const t = useTranslations(lang);
 
 const team = [
@@ -89,7 +92,7 @@ const team = [
 
 <Layout title="Quienes Somos | Fauna Kite " locale={Astro.params.locale}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta name="description" content={t("about.meta.description")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
@@ -97,7 +100,7 @@ const team = [
     <meta property="og:description" content={t("about.meta.description")} />
     <meta
       property="og:url"
-      content={`https://faunakite.com/${Astro.params.locale}/about-us`}
+      content={new URL(page.path, Astro.site).href}
     />
     <meta
       property="og:image"
@@ -113,7 +116,7 @@ const team = [
   </Fragment>
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main class="min-h-dvh bg-brand-light">

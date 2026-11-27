@@ -3,26 +3,25 @@ import Seo from "../../components/seo.astro";
 import HomePage from "../../components/home-page.astro";
 import { useTranslations } from "../../i18n/utils";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { marketingIdentity } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "en" } }];
 }
 
-const locale = (Astro.params.locale || "es") as "en" | "es";
-const t = useTranslations(locale);
-
-const siteUrl = "https://faunakite.com";
-const currentUrl = locale === "es" ? siteUrl : `${siteUrl}/${locale}`;
+const page = marketingIdentity("en", "home");
+const t = useTranslations(page.locale);
 ---
 
-<HomePage locale={locale}>
+<HomePage page={page}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta name="description" content={t("meta.description")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
     <meta property="og:title" content={t("og.title")} />
     <meta property="og:description" content={t("og.description")} />
-    <meta property="og:url" content={currentUrl} />
+    <meta property="og:url" content={new URL(page.path, Astro.site).href} />
     <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
     <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image" />

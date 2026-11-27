@@ -7,20 +7,20 @@ import { Image } from "astro:assets";
 import logo from "../../assets/logos/logo-blanco-03.png";
 import { BookingForm } from "../../components/booking/booking-form";
 
-const siteUrl = Astro.url.origin;
-const lang = (Astro.params.locale || "es") as "en" | "es";
-const t = useTranslations(lang);
+import { isLocale } from "../../i18n/routes.mjs";
 
-const currentUrl = lang === "es" ? siteUrl : `${siteUrl}/${lang}`;
+const { locale } = Astro.params;
+if (!isLocale(locale)) return new Response("Not Found", { status: 404 });
+const t = useTranslations(locale);
 ---
 
-<Layout>
+<Layout locale={locale} noindex>
   <Fragment slot="head">
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAUNA Kite" />
     <meta property="og:title" content={t("booked.og.title")} />
     <meta property="og:description" content={t("booked.og.description")} />
-    <meta property="og:url" content={currentUrl} />
+    <meta property="og:url" content={new URL(`/${locale}/booked`, Astro.site).href} />
     <meta property="og:image" content="https://faunakite.com/og/og-image.jpg" />
 
     <link rel="preconnect" href="https://challenges.cloudflare.com" />
@@ -39,7 +39,7 @@ const currentUrl = lang === "es" ? siteUrl : `${siteUrl}/${lang}`;
     </div>
 
     <div class="pb-10 px-4">
-      <BookingForm client:load lang={lang} />
+      <BookingForm client:load lang={locale} />
     </div>
   </main>
 </Layout>

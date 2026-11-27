@@ -6,15 +6,24 @@ import LanguagePicker from "./language-picker.astro";
 import { Icon } from "astro-icon/components";
 import { storeUrl } from "../modules/store/constants";
 
-const lang = (Astro.params.locale || "es") as "en" | "es";
+import { marketingPath, locales, type PageIdentity } from "../i18n/routes.mjs";
+
+interface Props {
+  page: PageIdentity;
+}
+
+const { page } = Astro.props;
+const lang = page.locale;
+const home = marketingPath(lang, "home");
+const hasTranslation = locales.some((locale) => locale !== lang && page.translations[locale]);
 const t = useTranslations(lang);
 
 const links = [
-  { name: t("nav.services"), href: `/${lang}/services/clases` },
-  { name: t("nav.about"), href: `/${lang}/about-us` },
-  { name: t("nav.spot"), href: `/${lang}/cuesta-del-viento` },
-  { name: t("nav.benefits"), href: `/${lang}/benefits` },
-  { name: t("nav.news"), href: `/${lang}/news` },
+  { name: t("nav.services"), href: marketingPath(lang, "services/clases") },
+  { name: t("nav.about"), href: marketingPath(lang, "about-us") },
+  { name: t("nav.spot"), href: marketingPath(lang, "cuesta-del-viento") },
+  { name: t("nav.benefits"), href: marketingPath(lang, "benefits") },
+  { name: t("nav.news"), href: marketingPath(lang, "news") },
   {
     name: t("nav.store"),
     href: storeUrl,
@@ -30,7 +39,7 @@ const links = [
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white font-bold">
     <div class="h-20 flex justify-between">
       <div class="flex items-center justify-between">
-        <a href={`/${lang}/`}>
+        <a href={home}>
           <div
             class="relative w-full max-w-[100px] md:max-w-[130px] aspect-[3.45/1] flex items-center justify-center"
           >
@@ -51,11 +60,11 @@ const links = [
             </a>
           ))
         }
-        <LanguagePicker />
+        {hasTranslation && <LanguagePicker page={page} />}
       </div>
 
       <div class="flex items-center gap-4 md:hidden">
-        <LanguagePicker />
+        {hasTranslation && <LanguagePicker page={page} />}
 
         <button
           id="mobile-menu-button"
@@ -79,7 +88,7 @@ const links = [
       <div
         class="flex justify-between items-center h-20 shrink-0 px-4 border-b border-white"
       >
-        <a href="/">
+        <a href={home}>
           <div
             class="relative w-full max-w-[100px] aspect-[3.45/1] flex items-center justify-center"
           >

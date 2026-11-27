@@ -12,11 +12,14 @@ import { Icon } from "astro-icon/components";
 import headerImage from "../../assets/headers/header-1.webp";
 import { Image } from "astro:assets";
 
-export async function getStaticPaths() {
-  return [{ params: { locale: "en" } }, { params: { locale: "es" } }];
+import { locales, marketingIdentity } from "../../i18n/routes.mjs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
 }
 
 const lang = (Astro.params.locale || "es") as "en" | "es";
+const page = marketingIdentity(lang, "benefits");
 const t = useTranslations(lang);
 
 const allies = await getAllies(lang);
@@ -58,7 +61,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
 
 <Layout title="Fauna Aliados" locale={lang}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     <meta
       name="description"
       content="Aliados Fauna: hoteles, restaurantes y experiencias recomendadas en Cuesta del Viento y alrededores. Beneficios exclusivos para alumnos FAUNA y una red de amigos que comparten el espíritu del kite y la buena energía."
@@ -81,7 +84,7 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
   </Fragment>
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main class="min-h-dvh bg-brand-light">

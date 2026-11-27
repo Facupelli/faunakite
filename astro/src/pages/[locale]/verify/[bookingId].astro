@@ -1,18 +1,20 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import type { Booking } from "../../../modules/booking/booking.entity";
-import { getBookingById } from "../../../modules/booking/use-cases/find-booking-by-id";
+import { isLocale } from "../../../i18n/routes.mjs";
 import BookingNotFound from "../../../components/verify/booking-not-found.astro";
 import VerificationCard from "../../../components/verify/verification-card.astro";
 
 export const prerender = false;
 
-const { bookingId } = Astro.params;
+const { locale, bookingId } = Astro.params;
+const headers = { "X-Robots-Tag": "noindex", "Cache-Control": "private, no-store" };
+if (!isLocale(locale)) return new Response("Not Found", { status: 404, headers });
 
-let booking: Booking | null = null;
-if (bookingId) {
-  booking = await getBookingById(bookingId);
-}
+const { getBookingById } = await import("../../../modules/booking/use-cases/find-booking-by-id");
+const booking = bookingId ? await getBookingById(bookingId) : null;
+
+for (const [name, value] of Object.entries(headers)) Astro.response.headers.set(name, value);
+if (!booking) Astro.response.status = 404;
 ---
 
 <Layout title="Verificar Alumno">

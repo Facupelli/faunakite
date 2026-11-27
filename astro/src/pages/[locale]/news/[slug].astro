@@ -1,12 +1,7 @@
 ---
-import type { InferGetStaticParamsType } from "astro";
 import { PortableText } from "astro-portabletext";
-import {
-  getNewsBySlug,
-  getNews,
-  type News,
-  getLatestNews,
-} from "../../../modules/news/utils";
+import { locales } from "../../../i18n/routes.mjs";
+import { getNews, type News, getLatestNews } from "../../../modules/news/utils";
 import Layout from "../../../layouts/Layout.astro";
 import Seo from "../../../components/seo.astro";
 import { urlFor } from "../../../modules/news/image.utils";
@@ -17,35 +12,23 @@ import { useTranslations } from "../../../i18n/utils";
 import NewsCarousel from "../../../components/news/news-carousel";
 
 export async function getStaticPaths() {
-  const languages = ["es", "en"] as const;
-  const paths = [];
-
-  for (const locale of languages) {
-    const posts = await getNews(locale);
-
-    paths.push(
-      ...posts.map((post) => ({
-        params: {
-          locale,
-          slug: post.slug.current,
-        },
-      })),
-    );
-  }
-
-  return paths;
+  return (await Promise.all(locales.map(async (locale) =>
+    (await getNews(locale)).map((post) => ({
+      params: { locale, slug: post.slug },
+      props: { post },
+    })),
+  ))).flat();
 }
 
-type Params = InferGetStaticParamsType<typeof getStaticPaths>;
-const { slug, locale } = Astro.params as Params;
-const lang = locale as "en" | "es";
+interface Props {
+  post: News;
+}
 
+const { post } = Astro.props;
+const { page } = post;
+const lang = page.locale;
 const t = useTranslations(lang);
-
-const post = await getNewsBySlug(slug, lang);
-const posts: News[] = await getLatestNews(lang);
-
-const morePosts: News[] = posts.filter((post) => post.slug.current !== slug);
+const morePosts = await getLatestNews(lang, post._id);
 
 function getOptimizedImageUrl(
   image: any,
@@ -61,15 +44,11 @@ function generateSrcSet(image: any, format: "webp" = "webp") {
     .map((size) => `${getOptimizedImageUrl(image, size, format)} ${size}w`)
     .join(", ");
 }
-
-if (!post) {
-  return Astro.redirect(`/${lang}/news`);
-}
 ---
 
-<Layout title={`${post?.title || "News"} | Fauna Kite`} locale={lang}>
+<Layout title={`${post.title} | Fauna Kite`} locale={lang}>
   <Fragment slot="head">
-    <Seo />
+    <Seo page={page} />
     {
       post?.images && (
         <>
@@ -87,7 +66,7 @@ if (!post) {
   </Fragment>
 
   <header>
-    <Nav />
+    <Nav page={page} />
   </header>
 
   <main>
@@ -102,9 +81,9 @@ if (!post) {
                 {post.title}
               </h1>
               <p class="text-sm text-brand-blue/80">
-                {formatDate(post._createdAt)}
+                {formatDate(post._createdAt, lang)}
               </p>
-              <p class="py-4">{post.summary}</p>
+              {post.summary && <p class="py-4">{post.summary}</p>}
 
               {
                 post.ctaButton?.url != undefined && (
@@ -201,7 +180,7 @@ if (!post) {
                         <div class="p-4 space-y-2 basis-2/3">
                           <h3 class="pt-2 text-xl">
                             <a
-                              href={`/post/${post.slug.current}`}
+                              href={post.page.path}
                               class="line-clamp-2"
                             >
                               {post.title}
@@ -209,15 +188,15 @@ if (!post) {
                           </h3>
 
                           <p class="text-xs text-gray-600">
-                            {formatDate(post._createdAt)}
+                            {formatDate(post._createdAt, lang)}
                           </p>
 
                           <div class="">
                             <a
                               class="text-brand-red hover:underline"
-                              href={`/${lang}/news/${post.slug.current}`}
+                              href={post.page.path}
                             >
-                              Ver más
+                              {lang === "es" ? "Ver más" : "Read more"}
                             </a>
                           </div>
                         </div>

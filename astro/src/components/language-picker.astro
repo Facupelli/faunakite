@@ -1,23 +1,15 @@
 ---
 import { Icon } from "astro-icon/components";
 import { languages } from "../i18n/ui";
+import { locales, type PageIdentity } from "../i18n/routes.mjs";
 
-const currentLocale = (Astro.params.locale || "es") as "en" | "es";
-const currentLabel = languages[currentLocale];
-
-const pathname = Astro.url.pathname;
-
-function getSwitchUrl(path: string, targetLang: string) {
-  let cleanPath = path.replace(/^\/(en|es)(\/|$)/, "$2");
-
-  if (cleanPath === "") cleanPath = "/";
-
-  if (targetLang === "en") {
-    return `/en${cleanPath === "/" ? "" : cleanPath}`;
-  } else {
-    return cleanPath;
-  }
+interface Props {
+  page: PageIdentity;
 }
+
+const { locale: currentLocale, translations } = Astro.props.page;
+const currentLabel = languages[currentLocale];
+const labelText = currentLocale === "es" ? "Seleccionar idioma" : "Select language";
 ---
 
 <style>
@@ -56,7 +48,7 @@ function getSwitchUrl(path: string, targetLang: string) {
       focus-visible:ring focus-visible:ring-offset-2 focus-visible:ring-brand-green
       outline-none"
     aria-haspopup="menu"
-    aria-label="Select language"
+    aria-label={`${currentLabel}: ${labelText}`}
   >
     <span class="text-sm font-bold">{currentLabel}</span>
 
@@ -71,13 +63,14 @@ function getSwitchUrl(path: string, targetLang: string) {
   >
     <ul class="flex flex-col">
       {
-        Object.entries(languages).map(([lang, label]) => {
-          const href = getSwitchUrl(pathname, lang);
-          return (
+        locales.map((lang) => {
+          const href = translations[lang];
+          return href && (
             <li>
               <a
                 role="menuitem"
                 href={href}
+                hreflang={lang}
                 class="
                  w-full text-left px-3 py-2 text-sm rounded-lg
                 hover:bg-white/20
@@ -92,7 +85,7 @@ function getSwitchUrl(path: string, targetLang: string) {
                   class={`inline-flex items-center justify-center w-3 h-3 rounded-full ${lang === currentLocale ? "bg-white" : "bg-transparent ring ring-slate-200"}`}
                   aria-hidden="true"
                 />
-                <span class="truncate">{label}</span>
+                <span class="truncate">{languages[lang]}</span>
               </a>
             </li>
           );
