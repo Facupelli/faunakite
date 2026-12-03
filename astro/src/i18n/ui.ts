@@ -1215,6 +1215,10 @@ export const ui = {
     en: "Your sports profile",
     es: "Tu perfil deportivo",
   },
+  "booked.section3.subtitle": {
+    en: "This helps us get the right gear and kite size ready for you!",
+    es: "Estos datos nos van a ayudar a tener listo todo el equipamiento y la medida del kite adecuados para vos!",
+  },
   "booked.section3.field.weightKg.label": { en: "Weight (kg)", es: "Peso (kg)" },
   "booked.section3.field.heightCm.label": { en: "Height (cm)", es: "Altura (cm)" },
   "booked.section3.field.currentLevel.label": {
@@ -1228,12 +1232,8 @@ export const ui = {
     es: "Tu experiencia",
   },
   "booked.section4.field.detailedSkillLevel.label": {
-    en: "What stage have you reached?",
-    es: "¿Hasta dónde llegaste?",
-  },
-  "booked.section4.field.detailedSkillLevel.description": {
-    en: "This helps us find an instructor and group that match your level.",
-    es: "Así podemos encontrar un instructor y un grupo acordes a tu nivel.",
+    en: "What’s your current level?",
+    es: "¿cuál es tu nivel actual?",
   },
   "booked.section4.field.detailedSkillLevel.clear": {
     en: "Clear selection",

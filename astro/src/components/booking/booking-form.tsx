@@ -119,15 +119,20 @@ const sectionLegendClassName = "mb-2 text-base font-bold";
 function BookingStep({
   step,
   title,
+  subtitle,
   children,
 }: {
   step: number;
   title: string;
+  subtitle?: string;
   children: ReactNode;
 }) {
   return (
     <FormStep step={step} className="space-y-5">
-      <h1 className="text-[28px] leading-tight font-bold">{title}</h1>
+      <div className="space-y-2">
+        <h1 className="text-[28px] leading-tight font-bold">{title}</h1>
+        {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
+      </div>
       <div className="flex flex-col gap-5">{children}</div>
     </FormStep>
   );
@@ -452,7 +457,11 @@ export function BookingForm({
         />
       </BookingStep>
 
-      <BookingStep step={3} title={t("booked.section3.title")}>
+      <BookingStep
+        step={3}
+        title={t("booked.section3.title")}
+        subtitle={t("booked.section3.subtitle")}
+      >
         <BookingInput
           {...field("weightKg", t("booked.section3.field.weightKg.label"))}
           optionalLabel={optionalLabel}
@@ -490,22 +499,13 @@ export function BookingForm({
       </BookingStep>
 
       <BookingStep step={4} title={t("booked.section4.title")}>
-        <fieldset
-          className={`${sectionClassName} space-y-2`}
-          aria-describedby="detailedSkillLevel-description"
-        >
+        <fieldset className={`${sectionClassName} space-y-2`}>
           <legend className="mb-2 text-sm font-medium">
             {t("booked.section4.field.detailedSkillLevel.label")}
             <span className="font-normal text-muted-foreground">
               {` (${optionalLabel})`}
             </span>
           </legend>
-          <p
-            id="detailedSkillLevel-description"
-            className="text-sm text-muted-foreground"
-          >
-            {t("booked.section4.field.detailedSkillLevel.description")}
-          </p>
           <div className="divide-y divide-input-border/45">
             {detailedSkillLevels.map(([value, label]) => (
               <label
