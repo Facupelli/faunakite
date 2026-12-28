@@ -9,10 +9,13 @@ import {
   CourseMode,
 } from "../../modules/booking/booking.entity";
 
-const parseLocalDate = (dateStr: string) => {
-  const [year, month, day] = dateStr.split("-").map(Number);
-  return new Date(year, month - 1, day);
-};
+// Use the school's calendar day in both the browser and the booking action.
+const schoolDate = new Intl.DateTimeFormat("es-AR", {
+  timeZone: "America/Argentina/San_Juan",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 export const reservationSchema = z
   .object({
@@ -50,12 +53,13 @@ export const reservationSchema = z
         // Validate YYYY-MM-DD format
         if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
 
-        const arrival = parseLocalDate(val);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        return arrival > today;
+        const { year, month, day } = Object.fromEntries(
+          schoolDate.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]),
+        );
+        const earliest = Date.UTC(year, month - 1, day - 5);
+        return Date.parse(val) >= earliest;
       },
-      { message: "Arrival date must be after today" },
+      { message: "Arrival date cannot be more than 5 days in the past" },
     ),
     arrivalTime: z
       .string()

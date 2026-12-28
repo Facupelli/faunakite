@@ -1118,8 +1118,8 @@ export const ui = {
     es: "Ingresá una hora válida.",
   },
   "booked.validation.arrivalDate": {
-    en: "Choose an arrival date after today.",
-    es: "Elegí una fecha de llegada posterior a hoy.",
+    en: "Your arrival date can be up to 5 days ago.",
+    es: "La fecha de llegada puede ser de hasta 5 días atrás.",
   },
   "booked.validation.departureDate": {
     en: "Choose a departure date after your arrival date.",
